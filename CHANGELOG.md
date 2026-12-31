@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.5 — Lokio branding
+
+- Original Lokio HA SIP icon, 256px and 512px for Home Assistant.
+- Marketplace release metadata and reproducible builder updated.
+- SIP and video runtime code unchanged.
+
 ## 1.0.4 — consolidated Lokio release
 
 - Combined the validated upstream-compatible early preview, shared receiver,

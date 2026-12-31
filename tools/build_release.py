@@ -9,7 +9,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPONENT = "custom_components/voip_stack/"
-VERSION = "1.0.4"
+VERSION = "1.0.5"
 UPSTREAM_VERSION = "2026.12.2"
 
 
@@ -121,6 +121,9 @@ def main():
         if local_manifest.get("version") != VERSION or local_manifest.get("domain") != "voip_stack":
             raise ValueError("Unexpected local release metadata")
         content[COMPONENT + "manifest.json"] = local_manifest_bytes
+        for name in ("icon.png", "icon@2x.png"):
+            brand_path = COMPONENT + "brand/" + name
+            content[brand_path] = (ROOT / brand_path).read_bytes()
         overlay = ROOT / "package" / COMPONENT
         modifications = [p for p in overlay.rglob("*")
                          if p.is_file() and p.suffix in {".js", ".py"}
