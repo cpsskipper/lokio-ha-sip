@@ -17,6 +17,7 @@ from homeassistant.helpers.storage import Store
 
 from ...pbx.account.endpoint_registry import EndpointLookup, EndpointRegistryEventType
 from .companion_provider import CompanionProvider
+from ..configuration.push_settings import push_config, service_available
 from .lovelace_adapter import async_dashboard_declarations
 
 _BINDING_ID = re.compile(r"[A-Za-z0-9._~-]{16,128}")
@@ -54,7 +55,14 @@ class HaCardBindings:
         self._unsubscribers.append(self.hass.bus.async_listen("lovelace_updated", self._schedule))
         self._unsubscribers.append(self.hass.bus.async_listen(EVENT_COMPONENT_LOADED, self._component_loaded))
         self._unsubscribers.append(self.runtime.endpoints.subscribe(self._endpoint_changed))
+        for event_type in ("service_registered", "service_removed"):
+            self._unsubscribers.append(self.hass.bus.async_listen(event_type, self._notify_service_changed))
         await self._async_reload(force=False)
+
+    @callback
+    def _notify_service_changed(self, event):
+        if event.data.get("domain") == "notify" and str(event.data.get("service", "")).startswith("mobile_app_"):
+            self._reindex()
 
     @callback
     def _endpoint_changed(self, event):
@@ -148,6 +156,8 @@ class HaCardBindings:
         for subentry in phone_subentries(self.entry):
             data = subentry.data
             endpoint = self.runtime.endpoints.get(phone_endpoint_id(subentry))
+            if service_available(self.hass, push_config(data)):
+                add(endpoint, {"source": "push_notification", "enabled": True})
             for row in data.get("ha_bindings", ()):
                 if isinstance(row, dict) and row.get("source") == "migration":
                     # The enclosing account already identifies the old HA receiver.
@@ -176,16 +186,16 @@ class HaCardBindings:
         return any(row["enabled"] for row in self.references(endpoint_id))
 
     def has_card_binding(self, endpoint_id):
-        return any(row["enabled"] and row["source"] != "companion_phone"
+        return any(row["enabled"] and row["source"] not in {"companion_phone", "push_notification"}
                    for row in self.references(endpoint_id))
 
     def has_receiver_binding(self, endpoint_id):
-        return any(row["enabled"] and row["source"] in {"popup", "companion_phone"}
+        return any(row["enabled"] and row["source"] in {"popup", "companion_phone", "push_notification"}
                    for row in self.references(endpoint_id))
 
     def has_popup_binding(self, endpoint_id):
-        """An enabled popup is a durable receiver, independently of its live page."""
-        return any(row["source"] == "popup" and row["enabled"]
+        """An enabled popup or standard push can wake a dormant browser offer."""
+        return any(row["source"] in {"popup", "push_notification"} and row["enabled"]
                    for row in self.references(endpoint_id))
 
     def references(self, endpoint_id):

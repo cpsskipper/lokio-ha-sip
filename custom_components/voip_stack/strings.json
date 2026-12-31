@@ -707,6 +707,20 @@
                 "voicemail_enabled": "Turning this off permanently deletes this account's messages and voicemail settings, including the mailbox PIN. Enabling it again starts an empty mailbox.",
                 "voicemail_transcription_enabled": "Transcribe new voicemail using the defaults in Reconfigure, unless this mailbox has its own provider and language. Turning this off keeps recordings and transcripts."
               }
+            },
+            "push_notifications": {
+              "name": "Incoming call push notifications",
+              "description": "Standard Android/iOS Home Assistant Companion App notifications.",
+              "data": {
+                "push_enabled": "Receive push notifications",
+                "push_notify_service": "Mobile app notification action",
+                "push_answer_page": "Page to open when answering"
+              },
+              "data_description": {
+                "push_enabled": "Send a notification for an incoming call even when the dashboard is closed.",
+                "push_notify_service": "Choose the specific notify.mobile_app_* action for this handset.",
+                "push_answer_page": "Relative Home Assistant path, for example /lovelace/intercom. Enable call popups for this SIP account on the destination device."
+              }
             }
           }
         },
@@ -802,6 +816,20 @@
                 "voicemail_enabled": "Turning this off permanently deletes this account's messages and voicemail settings, including the mailbox PIN. Enabling it again starts an empty mailbox.",
                 "voicemail_transcription_enabled": "Transcribe new voicemail using the defaults in Reconfigure, unless this mailbox has its own provider and language. Turning this off keeps recordings and transcripts."
               }
+            },
+            "push_notifications": {
+              "name": "Incoming call push notifications",
+              "description": "Standard Android/iOS Home Assistant Companion App notifications.",
+              "data": {
+                "push_enabled": "Receive push notifications",
+                "push_notify_service": "Mobile app notification action",
+                "push_answer_page": "Page to open when answering"
+              },
+              "data_description": {
+                "push_enabled": "Send a notification for an incoming call even when the dashboard is closed.",
+                "push_notify_service": "Choose the specific notify.mobile_app_* action for this handset.",
+                "push_answer_page": "Relative Home Assistant path, for example /lovelace/intercom. Enable call popups for this SIP account on the destination device."
+              }
             }
           }
         }
@@ -827,7 +855,9 @@
         "esphome_binding_invalid": "This ESPHome phone is unavailable or its assignment has changed. Reopen the account and check the selected phone.",
         "esphome_binding_rename": "Save the SIP username change separately from the ESPHome phone assignment.",
         "esphome_binding_multiple": "Select only one ESPHome phone per SIP account. You can also add desk phones.",
-        "invalid_account_person": "Choose a Home Assistant person or clear the field."
+        "invalid_account_person": "Choose a Home Assistant person or clear the field.",
+        "push_notify_invalid": "Select an existing notify.mobile_app_* action.",
+        "push_page_invalid": "Enter a relative Home Assistant page starting with one slash."
       },
       "abort": {
         "reconfigure_successful": "Phone reconfigured successfully.",

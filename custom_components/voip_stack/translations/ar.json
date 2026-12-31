@@ -707,6 +707,20 @@
                 "voicemail_enabled": "عند إيقاف هذا الخيار، تُحذف نهائيًا رسائل هذا الحساب وإعدادات بريده الصوتي، بما فيها رمز PIN لصندوق البريد الصوتي. وعند إعادة تفعيله، يبدأ صندوق بريد صوتي فارغ.",
                 "voicemail_transcription_enabled": "يُنسخ البريد الصوتي الجديد نصيًا باستخدام الإعدادات الافتراضية في إعادة التكوين، ما لم يكن لصندوق البريد هذا مزوّد ولغة خاصان به. عند إيقاف هذا الخيار، يُحتفظ بالتسجيلات والنسخ النصية."
               }
+            },
+            "push_notifications": {
+              "name": "Incoming call push notifications",
+              "description": "Standard Android/iOS Home Assistant Companion App notifications.",
+              "data": {
+                "push_enabled": "Receive push notifications",
+                "push_notify_service": "Mobile app notification action",
+                "push_answer_page": "Page to open when answering"
+              },
+              "data_description": {
+                "push_enabled": "Send a notification for an incoming call even when the dashboard is closed.",
+                "push_notify_service": "Choose the specific notify.mobile_app_* action for this handset.",
+                "push_answer_page": "Relative Home Assistant path, for example /lovelace/intercom. Enable call popups for this SIP account on the destination device."
+              }
             }
           }
         },
@@ -802,6 +816,20 @@
                 "voicemail_enabled": "عند إيقاف هذا الخيار، تُحذف نهائيًا رسائل هذا الحساب وإعدادات بريده الصوتي، بما فيها رمز PIN لصندوق البريد الصوتي. وعند إعادة تفعيله، يبدأ صندوق بريد صوتي فارغ.",
                 "voicemail_transcription_enabled": "يُنسخ البريد الصوتي الجديد نصيًا باستخدام الإعدادات الافتراضية في إعادة التكوين، ما لم يكن لصندوق البريد هذا مزوّد ولغة خاصان به. عند إيقاف هذا الخيار، يُحتفظ بالتسجيلات والنسخ النصية."
               }
+            },
+            "push_notifications": {
+              "name": "Incoming call push notifications",
+              "description": "Standard Android/iOS Home Assistant Companion App notifications.",
+              "data": {
+                "push_enabled": "Receive push notifications",
+                "push_notify_service": "Mobile app notification action",
+                "push_answer_page": "Page to open when answering"
+              },
+              "data_description": {
+                "push_enabled": "Send a notification for an incoming call even when the dashboard is closed.",
+                "push_notify_service": "Choose the specific notify.mobile_app_* action for this handset.",
+                "push_answer_page": "Relative Home Assistant path, for example /lovelace/intercom. Enable call popups for this SIP account on the destination device."
+              }
             }
           }
         }
@@ -827,7 +855,9 @@
         "esphome_binding_invalid": "هاتف ESPHome غير متاح أو تغيّر ارتباطه بالحساب. افتح الحساب من جديد وتحقق من الهاتف المحدد.",
         "esphome_binding_rename": "احفظ تغيير اسم مستخدم SIP في خطوة منفصلة عن ربط هاتف ESPHome بالحساب.",
         "esphome_binding_multiple": "اختر هاتف ESPHome واحدًا فقط لكل حساب SIP. يمكنك أيضًا إضافة هواتف مكتبية.",
-        "invalid_account_person": "اختر شخصًا في Home Assistant أو أفرغ الحقل."
+        "invalid_account_person": "اختر شخصًا في Home Assistant أو أفرغ الحقل.",
+        "push_notify_invalid": "Select an existing notify.mobile_app_* action.",
+        "push_page_invalid": "Enter a relative Home Assistant page starting with one slash."
       },
       "abort": {
         "reconfigure_successful": "تمت إعادة تكوين الهاتف بنجاح.",

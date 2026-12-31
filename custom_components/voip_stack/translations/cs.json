@@ -707,6 +707,20 @@
                 "voicemail_enabled": "Vypnutím trvale smažete zprávy a nastavení této hlasové schránky včetně PINu. Po opětovném zapnutí bude schránka prázdná.",
                 "voicemail_transcription_enabled": "Použije se výchozí nastavení, pokud schránka nemá vlastní službu a jazyk. Vypnutí přepisu zachová nahrávky i texty."
               }
+            },
+            "push_notifications": {
+              "name": "Incoming call push notifications",
+              "description": "Standard Android/iOS Home Assistant Companion App notifications.",
+              "data": {
+                "push_enabled": "Receive push notifications",
+                "push_notify_service": "Mobile app notification action",
+                "push_answer_page": "Page to open when answering"
+              },
+              "data_description": {
+                "push_enabled": "Send a notification for an incoming call even when the dashboard is closed.",
+                "push_notify_service": "Choose the specific notify.mobile_app_* action for this handset.",
+                "push_answer_page": "Relative Home Assistant path, for example /lovelace/intercom. Enable call popups for this SIP account on the destination device."
+              }
             }
           }
         },
@@ -802,6 +816,20 @@
                 "voicemail_enabled": "Vypnutím trvale smažete zprávy a nastavení této hlasové schránky včetně PINu. Po opětovném zapnutí bude schránka prázdná.",
                 "voicemail_transcription_enabled": "Použije se výchozí nastavení, pokud schránka nemá vlastní službu a jazyk. Vypnutí přepisu zachová nahrávky i texty."
               }
+            },
+            "push_notifications": {
+              "name": "Incoming call push notifications",
+              "description": "Standard Android/iOS Home Assistant Companion App notifications.",
+              "data": {
+                "push_enabled": "Receive push notifications",
+                "push_notify_service": "Mobile app notification action",
+                "push_answer_page": "Page to open when answering"
+              },
+              "data_description": {
+                "push_enabled": "Send a notification for an incoming call even when the dashboard is closed.",
+                "push_notify_service": "Choose the specific notify.mobile_app_* action for this handset.",
+                "push_answer_page": "Relative Home Assistant path, for example /lovelace/intercom. Enable call popups for this SIP account on the destination device."
+              }
             }
           }
         }
@@ -827,7 +855,9 @@
         "esphome_binding_invalid": "Telefon ESPHome není dostupný nebo se změnilo jeho přiřazení. Znovu otevřete účet a zkontrolujte vybraný telefon.",
         "esphome_binding_rename": "Změnu uživatelského jména SIP uložte samostatně, odděleně od přiřazení telefonu ESPHome.",
         "esphome_binding_multiple": "Pro každý účet SIP vyberte pouze jeden telefon ESPHome. Můžete přidat i stolní telefony.",
-        "invalid_account_person": "Vyberte osobu v Home Assistant nebo pole vymažte."
+        "invalid_account_person": "Vyberte osobu v Home Assistant nebo pole vymažte.",
+        "push_notify_invalid": "Select an existing notify.mobile_app_* action.",
+        "push_page_invalid": "Enter a relative Home Assistant page starting with one slash."
       },
       "abort": {
         "reconfigure_successful": "Telefon byl úspěšně překonfigurován.",

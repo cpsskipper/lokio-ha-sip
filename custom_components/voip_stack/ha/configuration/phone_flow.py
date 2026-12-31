@@ -56,9 +56,13 @@ from ...pbx.plan.trunk_policy import EXTERNAL_CALL_ALLOWED_NUMBERS, validate_ext
 from ...drivers.sip.sip_registrar import generate_password, normalize_username
 from .form_fields import _group_route_values, flatten_form_sections, SectionedSchema
 
+from .push_settings import (PUSH_ENABLED, PUSH_SERVICE, PUSH_PAGE, DEFAULT_PAGE,
+    notify_services, valid_service, valid_page)
+
 CONF_VOICEMAIL_TRANSCRIPTION_ENABLED = "voicemail_transcription_enabled"
 
 ACCOUNT_FORM_SECTIONS = {
+    "push_notifications": {PUSH_ENABLED, PUSH_SERVICE, PUSH_PAGE},
     "routing": {"forward_route", "busy_route", "unavailable_route", "no_answer_route",
                 "ringing_timeout", "inherit_ringing_timeout"},
     "membership": {CONF_PHONE_RING_GROUP, CONF_PHONE_QUEUES, CONF_PHONE_CONFERENCE_GROUP,
@@ -180,6 +184,13 @@ class PhoneSubentryFlowHandler(ConfigSubentryFlow):
                 default=bool(current.get(CONF_PHONE_VIDEO_ENABLED, True)),
             ): BooleanSelector(),
         }
+        services = notify_services(self.hass)
+        saved_service = str(current.get(PUSH_SERVICE) or "")
+        choices = sorted(set(services + ([saved_service] if saved_service else [])))
+        fields[vol.Optional(PUSH_ENABLED, default=bool(current.get(PUSH_ENABLED, False)))] = BooleanSelector()
+        fields[vol.Optional(PUSH_SERVICE, default=saved_service)] = SelectSelector({
+            "options": ["", *choices], "mode": "dropdown", "custom_value": True})
+        fields[vol.Optional(PUSH_PAGE, default=str(current.get(PUSH_PAGE) or DEFAULT_PAGE))] = TextSelector()
         self._route_choices = {}
         for field, slot in (("forward", "always"), ("busy", "busy"),
                             ("unavailable", "unavailable"), ("no_answer", "no_answer")):
@@ -458,6 +469,22 @@ class PhoneSubentryFlowHandler(ConfigSubentryFlow):
                 values.get(CONF_PHONE_VIDEO_ENABLED, True)
             ),
         }
+        enabled = values.get(PUSH_ENABLED, False)
+        service = str(values.get(PUSH_SERVICE) or "").strip()
+        page = str(values.get(PUSH_PAGE) or DEFAULT_PAGE).strip()
+        if type(enabled) is not bool:
+            errors[PUSH_ENABLED] = "phone_policy_invalid"
+        if (enabled or service) and not valid_service(service):
+            errors[PUSH_SERVICE] = "push_notify_invalid"
+        if not valid_page(page):
+            errors[PUSH_PAGE] = "push_page_invalid"
+        # Require a registered service on new opt-ins; a previously saved
+        # selection may be temporarily offline while Companion App sets up.
+        if (enabled and service not in notify_services(self.hass)
+                and (not current.get(PUSH_ENABLED) or service != current.get(PUSH_SERVICE))):
+            errors[PUSH_SERVICE] = "push_notify_invalid"
+        if any(key in values for key in (PUSH_ENABLED, PUSH_SERVICE, PUSH_PAGE)):
+            data.update({PUSH_ENABLED: enabled, PUSH_SERVICE: service, PUSH_PAGE: page})
         # HA omits an optional entity when its suggested value is cleared.
         # An untouched suggestion must not restore a renamed or removed person.
         if ("person" in user_input or CONF_PHONE_NAME in user_input) and (

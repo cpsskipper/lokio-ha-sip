@@ -9,7 +9,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPONENT = "custom_components/voip_stack/"
-VERSION = "1.0.5"
+VERSION = "1.0.6"
 UPSTREAM_VERSION = "2026.12.2"
 
 
@@ -126,10 +126,10 @@ def main():
             content[brand_path] = (ROOT / brand_path).read_bytes()
         overlay = ROOT / "package" / COMPONENT
         modifications = [p for p in overlay.rglob("*")
-                         if p.is_file() and p.suffix in {".js", ".py"}
+                         if p.is_file() and p.suffix in {".js", ".py", ".json"}
                          and "__pycache__" not in p.parts]
-        if len(modifications) != 12:
-            raise ValueError(f"Expected 12 overlay files, got {len(modifications)}")
+        if len(modifications) != 27:
+            raise ValueError(f"Expected 27 overlay files, got {len(modifications)}")
         for path in modifications:
             name = COMPONENT + path.relative_to(overlay).as_posix()
             content[name] = path.read_bytes()

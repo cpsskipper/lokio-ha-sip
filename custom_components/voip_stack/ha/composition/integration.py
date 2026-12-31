@@ -288,6 +288,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: VoipStackConfigEntry) ->
 
     async_sync_runtime_issues(hass)
     await _async_setup_shared(hass)
+    from ..companion.push_notifications import IncomingCallPush
+    entry.runtime_data.incoming_call_push = IncomingCallPush(hass, entry, entry.runtime_data)
+    entry.runtime_data.incoming_call_push.start()
     for subentry in phone_subentries(entry):
         endpoint = endpoint_registry.get(phone_endpoint_id(subentry))
         if endpoint is None or not endpoint.supports_ha_client:
@@ -423,6 +426,8 @@ async def _async_close_runtime(hass: HomeAssistant, runtime) -> None:
         except Exception:
             _LOGGER.exception("VoIP entry resource cleanup failed: %s", type(owner).__name__)
 
+    incoming_push, runtime.incoming_call_push = runtime.incoming_call_push, None
+    await close(incoming_push)
     # Leases live with this entry, including while its SIP endpoint is stopped.
     runtime.browser_documents.close()
     if runtime is not None and runtime.phonebook is not None:

@@ -707,6 +707,20 @@
                 "voicemail_enabled": "Disattivandola elimini definitivamente i messaggi e le impostazioni della segreteria di questo account, compreso il PIN. Riattivandola, la casella sarà vuota.",
                 "voicemail_transcription_enabled": "Se la casella ha già un motore e una lingua, li mantiene. Altrimenti usa quelli scelti in Riconfigura. Disattivando la trascrizione conservi registrazioni e testi."
               }
+            },
+            "push_notifications": {
+              "name": "Incoming call push notifications",
+              "description": "Standard Android/iOS Home Assistant Companion App notifications.",
+              "data": {
+                "push_enabled": "Receive push notifications",
+                "push_notify_service": "Mobile app notification action",
+                "push_answer_page": "Page to open when answering"
+              },
+              "data_description": {
+                "push_enabled": "Send a notification for an incoming call even when the dashboard is closed.",
+                "push_notify_service": "Choose the specific notify.mobile_app_* action for this handset.",
+                "push_answer_page": "Relative Home Assistant path, for example /lovelace/intercom. Enable call popups for this SIP account on the destination device."
+              }
             }
           }
         },
@@ -802,6 +816,20 @@
                 "voicemail_enabled": "Disattivandola elimini definitivamente i messaggi e le impostazioni della segreteria di questo account, compreso il PIN. Riattivandola, la casella sarà vuota.",
                 "voicemail_transcription_enabled": "Se la casella ha già un motore e una lingua, li mantiene. Altrimenti usa quelli scelti in Riconfigura. Disattivando la trascrizione conservi registrazioni e testi."
               }
+            },
+            "push_notifications": {
+              "name": "Incoming call push notifications",
+              "description": "Standard Android/iOS Home Assistant Companion App notifications.",
+              "data": {
+                "push_enabled": "Receive push notifications",
+                "push_notify_service": "Mobile app notification action",
+                "push_answer_page": "Page to open when answering"
+              },
+              "data_description": {
+                "push_enabled": "Send a notification for an incoming call even when the dashboard is closed.",
+                "push_notify_service": "Choose the specific notify.mobile_app_* action for this handset.",
+                "push_answer_page": "Relative Home Assistant path, for example /lovelace/intercom. Enable call popups for this SIP account on the destination device."
+              }
             }
           }
         }
@@ -827,7 +855,9 @@
         "esphome_binding_invalid": "Il telefono ESPHome non è disponibile o la sua associazione è cambiata. Riapri l'account e verifica il telefono selezionato.",
         "esphome_binding_rename": "Salva la modifica del nome utente SIP separatamente dall'associazione del telefono ESPHome.",
         "esphome_binding_multiple": "Seleziona un solo telefono ESPHome per account SIP. Puoi aggiungere anche telefoni da scrivania.",
-        "invalid_account_person": "Scegli una persona di Home Assistant o svuota il campo."
+        "invalid_account_person": "Scegli una persona di Home Assistant o svuota il campo.",
+        "push_notify_invalid": "Select an existing notify.mobile_app_* action.",
+        "push_page_invalid": "Enter a relative Home Assistant page starting with one slash."
       },
       "abort": {
         "reconfigure_successful": "Telefono riconfigurato.",

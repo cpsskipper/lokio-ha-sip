@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.6 — incoming call push
+
+- Standard Companion App actionable notifications (Android/iOS), per-account opt-in, notify action and answer page.
+- Reuse pending popup offers while the app opens.
+- Scoped, authorized decline and best-effort notification cleanup.
+- Isolated lifecycle tests; real-device verification pending.
+
 ## 1.0.5 — Lokio branding
 
 - Original Lokio HA SIP icon, 256px and 512px for Home Assistant.
