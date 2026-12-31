@@ -1,0 +1,7 @@
+{
+  "name": "Lokio HA SIP",
+  "render_readme": true,
+  "homeassistant": "2026.11.1",
+  "content_in_root": false,
+  "zip_release": false
+}

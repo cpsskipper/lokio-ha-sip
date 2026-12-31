@@ -1,6 +1,6 @@
 {
   "domain": "voip_stack",
-  "name": "VoIP Stack",
+  "name": "Lokio HA SIP",
   "after_dependencies": [
     "conversation",
     "dhcp",
@@ -11,7 +11,7 @@
     "tts"
   ],
   "codeowners": [
-    "@n-IA-hane"
+    "@cpsskipper"
   ],
   "config_flow": true,
   "dependencies": [
@@ -118,10 +118,10 @@
       "hostname": "w70b"
     }
   ],
-  "documentation": "https://github.com/n-IA-hane/esphome-intercom",
+  "documentation": "https://github.com/cpsskipper/lokio-ha-sip",
   "integration_type": "hub",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/n-IA-hane/esphome-intercom/issues",
+  "issue_tracker": "https://github.com/cpsskipper/lokio-ha-sip/issues",
   "loggers": [
     "custom_components.voip_stack"
   ],
@@ -132,5 +132,5 @@
     "phonenumbers==9.0.45",
     "pyasn1==0.6.5"
   ],
-  "version": "2026.12.2"
+  "version": "1.0.4"
 }

@@ -111,6 +111,16 @@ def main():
         manifest = json.loads(content[COMPONENT + "manifest.json"])
         if manifest.get("version") != UPSTREAM_VERSION:
             raise ValueError("Unexpected upstream component version")
+        local_manifest_bytes = (ROOT / COMPONENT / "manifest.json").read_bytes()
+        local_manifest = json.loads(local_manifest_bytes)
+        metadata_keys = {"name", "version", "documentation", "issue_tracker", "codeowners"}
+        if {k: v for k, v in manifest.items() if k not in metadata_keys} != {
+            k: v for k, v in local_manifest.items() if k not in metadata_keys
+        }:
+            raise ValueError("Local manifest changes non-metadata integration settings")
+        if local_manifest.get("version") != VERSION or local_manifest.get("domain") != "voip_stack":
+            raise ValueError("Unexpected local release metadata")
+        content[COMPONENT + "manifest.json"] = local_manifest_bytes
         overlay = ROOT / "package" / COMPONENT
         modifications = [p for p in overlay.rglob("*")
                          if p.is_file() and p.suffix in {".js", ".py"}
@@ -121,7 +131,7 @@ def main():
             name = COMPONENT + path.relative_to(overlay).as_posix()
             content[name] = path.read_bytes()
         for name in ("LICENSE", "THIRD_PARTY_NOTICES.md", "README.md",
-                     "README.upstream.md", "TECHNICAL_SPEC.md", "CHANGELOG.md"):
+                     "README.upstream.md", "TECHNICAL_SPEC.md", "CHANGELOG.md", "hacs.json"):
             content[name] = (ROOT / name).read_bytes()
         for path in (ROOT / "licenses").glob("*"):
             if path.is_file():
