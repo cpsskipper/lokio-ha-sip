@@ -1,0 +1,37 @@
+name: Import Lokio HA SIP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify and extract source archive
+        run: |
+          echo "b55e27fe36f1d8132183c3824a5c4e288397dcdd1c8acf75cc734c830d005d6b  lokio-ha-sip-1.0.4-source.zip" | sha256sum -c
+
+          unzip -o lokio-ha-sip-1.0.4-source.zip
+
+          test -f custom_components/voip_stack/manifest.json
+          test -f README.md
+          test -f TECHNICAL_SPEC.md
+
+          rm lokio-ha-sip-1.0.4-source.zip
+
+      - name: Commit and publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+          git commit -m "Initial release Lokio HA SIP v1.0.4"
+          git push origin HEAD:main
