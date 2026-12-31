@@ -1,0 +1,12 @@
+type: custom:voip-stack-dashboard-card
+title: Контакты
+device_id: YOUR_PHONE_DEVICE_ID
+call_popup: true
+show_header_call: false
+show_contacts: false
+extensions_title: Абоненты
+show_extension_count: false
+icons:
+  "101": mdi:desktop-classic
+  "102": mdi:tablet
+  "201": mdi:doorbell-video

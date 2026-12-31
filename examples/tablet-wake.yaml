@@ -1,0 +1,40 @@
+# Примеры двух автоматизаций для automations.yaml; замените все 3 entity_id.
+# Проверьте реальные event_type и account_direction в Developer Tools → States.
+- alias: SIP — включить экран при входящем вызове
+  mode: restart
+  triggers:
+    - trigger: state
+      entity_id: event.example_tablet_call
+  conditions:
+    - condition: template
+      value_template: >-
+        {{ trigger.to_state is not none
+           and trigger.to_state.attributes.get('account_direction') == 'incoming'
+           and trigger.to_state.attributes.get('event_type') in
+           ['account_offered', 'ringing', 'answered'] }}
+  actions:
+    - action: number.set_value
+      target:
+        entity_id: number.example_screen_off_timer
+      data:
+        value: 0
+    - action: switch.turn_on
+      target:
+        entity_id: switch.example_screen
+- alias: SIP — вернуть таймер экрана после вызова
+  mode: restart
+  triggers:
+    - trigger: state
+      entity_id: event.example_tablet_call
+  conditions:
+    - condition: template
+      value_template: >-
+        {{ trigger.to_state is not none and
+           trigger.to_state.attributes.get('event_type') in
+           ['ended', 'missed', 'failed'] }}
+  actions:
+    - action: number.set_value
+      target:
+        entity_id: number.example_screen_off_timer
+      data:
+        value: 60

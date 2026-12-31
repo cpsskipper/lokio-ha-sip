@@ -1,0 +1,53 @@
+type: custom:button-card
+name: Early Video — диагностика
+show_icon: false
+show_state: false
+tap_action:
+  action: none
+update_timer: 1000
+styles:
+  card:
+    - padding: 14px
+  grid:
+    - grid-template-areas: '"n" "diagnostics"'
+    - grid-template-columns: 1fr
+  name:
+    - justify-self: start
+    - font-weight: bold
+  custom_fields:
+    diagnostics:
+      - justify-self: stretch
+      - text-align: left
+      - white-space: pre-wrap
+      - font-family: monospace
+      - font-size: 13px
+custom_fields:
+  diagnostics: |
+    [[[
+      const d = window.__voipEarlyVideo ?? window.__voipEarlyVideoBeta;
+      if (!d) return 'Нет данных — начни входящий вызов';
+      return [
+        'Version: ' + (d.version ?? '—'),
+        'Codec: ' + (d.codec ?? '—'),
+        'Role: ' + (d.role ?? '—'),
+        'Status: ' + (d.status ?? '—'),
+        '',
+        'SIP 183: ' + (d.sip_183 ?? '—'),
+        'SIP status: ' + (d.sip_status ?? '—'),
+        'SIP error: ' + (d.sip_error || '—'),
+        'RTP packets: ' + (d.rtp_packets ?? '—'),
+        'Access units: ' + (d.access_units ?? '—'),
+        'Keyframes: ' + (d.keyframes ?? '—'),
+        'Invalid: ' + (d.invalid ?? '—'),
+        'Decoder: ' + (d.decoder_codec ?? '—'),
+        '',
+        'Received: ' + (d.received ?? 0),
+        'Decoded: ' + (d.decoded ?? 0),
+        'Rendered: ' + (d.rendered ?? 0),
+        'FPS: ' + (d.fps ?? '—'),
+        'Render FPS: ' + (d.render_fps ?? '—'),
+        'Bitrate: ' + (d.bitrate_kbps ?? '—') + ' kbps',
+        'Errors: ' + (d.errors ?? 0),
+        'Error: ' + (d.error || '—')
+      ].join('\n');
+    ]]]

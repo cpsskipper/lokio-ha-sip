@@ -1,0 +1,3 @@
+type: custom:voip-stack-card
+mode: sip_account
+device_id: YOUR_PHONE_DEVICE_ID

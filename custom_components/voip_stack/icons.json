@@ -1,0 +1,216 @@
+{
+  "entity": {
+    "sensor": {
+      "phone_endpoint_call_state": {
+        "default": "mdi:phone-in-talk"
+      }
+    },
+    "event": {
+      "phone_endpoint_call": {
+        "default": "mdi:phone-sync"
+      }
+    },
+    "switch": {
+      "phone_endpoint_dnd": {
+        "default": "mdi:minus-circle"
+      },
+      "phone_endpoint_auto_answer": {
+        "default": "mdi:phone-check"
+      }
+    },
+    "binary_sensor": {
+      "phone_endpoint_connectivity": {
+        "default": "mdi:phone-check"
+      }
+    }
+  },
+  "services": {
+    "answer": {
+      "service": "mdi:phone-in-talk",
+      "sections": {
+        "advanced": "mdi:tune-variant"
+      }
+    },
+    "decline": {
+      "service": "mdi:phone-hangup",
+      "sections": {
+        "advanced": "mdi:tune-variant"
+      }
+    },
+    "call": {
+      "service": "mdi:phone-outgoing",
+      "sections": {
+        "advanced": "mdi:tune-variant"
+      }
+    },
+    "forward": {
+      "service": "mdi:phone-forward",
+      "sections": {
+        "advanced": "mdi:tune-variant"
+      }
+    },
+    "set_deadline": {
+      "service": "mdi:timer-plus-outline"
+    },
+    "cancel_deadline": {
+      "service": "mdi:timer-cancel-outline"
+    },
+    "route": {
+      "service": "mdi:routes"
+    },
+    "select_inbound_destination": {
+      "service": "mdi:sign-direction",
+      "sections": {
+        "advanced": "mdi:tune-variant"
+      }
+    },
+    "hangup": {
+      "service": "mdi:phone-hangup",
+      "sections": {
+        "advanced": "mdi:tune-variant"
+      }
+    },
+    "add_contact": {
+      "service": "mdi:card-account-phone"
+    },
+    "remove_contact": {
+      "service": "mdi:card-account-phone-outline"
+    },
+    "set_contacts": {
+      "service": "mdi:card-account-details"
+    },
+    "clear_contacts": {
+      "service": "mdi:book-remove"
+    },
+    "export_phonebook": {
+      "service": "mdi:book-arrow-up"
+    },
+    "push_phonebook": {
+      "service": "mdi:book-sync"
+    },
+    "set_dnd": {
+      "service": "mdi:minus-circle"
+    },
+    "set_auto_answer": {
+      "service": "mdi:phone-check"
+    },
+    "set_send_video": {
+      "service": "mdi:video-wireless"
+    },
+    "set_account_settings": {
+      "service": "mdi:phone-cog"
+    },
+    "create_account": {
+      "service": "mdi:account-voice"
+    },
+    "remove_account": {
+      "service": "mdi:account-remove"
+    },
+    "rotate_account_password": {
+      "service": "mdi:lock-reset"
+    },
+    "enable_account": {
+      "service": "mdi:account-check"
+    },
+    "disable_account": {
+      "service": "mdi:account-cancel"
+    },
+    "list_accounts": {
+      "service": "mdi:account-search"
+    },
+    "tts_say": {
+      "service": "mdi:speaker-message",
+      "sections": {
+        "advanced": "mdi:tune-variant"
+      }
+    },
+    "wait_for_dtmf": {
+      "service": "mdi:dialpad",
+      "sections": {
+        "advanced": "mdi:tune-variant"
+      }
+    },
+    "transfer": {
+      "service": "mdi:phone-forward",
+      "sections": {
+        "advanced": "mdi:tune-variant"
+      }
+    },
+    "capture_sip": {
+      "service": "mdi:lan-connect"
+    },
+    "wait_unanswered": {
+      "service": "mdi:timer-sand",
+      "sections": {
+        "advanced": "mdi:tune-variant"
+      }
+    },
+    "set_external_call_access": {
+      "service": "mdi:phone-lock"
+    },
+    "pickup": {
+      "service": "mdi:phone-incoming",
+      "sections": {
+        "advanced": "mdi:tune-variant"
+      }
+    },
+    "get_phone_state": {
+      "service": "mdi:phone-check"
+    }
+  },
+  "triggers": {
+    "call_started": {
+      "trigger": "mdi:phone-outgoing"
+    },
+    "call_received": {
+      "trigger": "mdi:phone-incoming"
+    },
+    "route_requested": {
+      "trigger": "mdi:sign-direction"
+    },
+    "call_connected": {
+      "trigger": "mdi:phone-in-talk"
+    },
+    "call_ended": {
+      "trigger": "mdi:phone-hangup"
+    },
+    "dtmf_received": {
+      "trigger": "mdi:dialpad"
+    },
+    "call_unanswered": {
+      "trigger": "mdi:phone-missed"
+    },
+    "phone_state_changed": {
+      "trigger": "mdi:phone-sync"
+    },
+    "mailbox_changed": {
+      "trigger": "mdi:voicemail"
+    },
+    "call_picked_up": {
+      "trigger": "mdi:phone-incoming"
+    }
+  },
+  "conditions": {
+    "is_call_state": {
+      "condition": "mdi:phone-in-talk"
+    },
+    "is_call_origin": {
+      "condition": "mdi:phone-incoming"
+    },
+    "is_phone_available": {
+      "condition": "mdi:phone-check"
+    },
+    "is_dtmf_result": {
+      "condition": "mdi:dialpad"
+    },
+    "is_phone_state": {
+      "condition": "mdi:phone-check"
+    },
+    "has_ringing_call": {
+      "condition": "mdi:phone-ring"
+    },
+    "has_voicemail": {
+      "condition": "mdi:voicemail"
+    }
+  }
+}

@@ -1,0 +1,1639 @@
+// From https://github.com/n-IA-hane/esphome-intercom
+// If my work has helped you, please consider a donation.
+// Your support helps me maintain this project and build new ones.
+// https://github.com/sponsors/n-IA-hane
+
+/**
+ * Static DOM builders for the VoIP Stack card.
+ *
+ * Dynamic values are assigned through textContent and element properties.
+ * The style blocks contain no user-controlled data.
+ */
+
+export function installWheelScrollHandoff(scroller) {
+  scroller.addEventListener("wheel", (event) => {
+    if (event.ctrlKey || !event.deltaY) return;
+    // Let nested scroll panels consume the wheel before handing it to HA.
+    for (const node of event.composedPath()) {
+      if (node === scroller) break;
+      if (node instanceof HTMLElement && node.scrollHeight > node.clientHeight &&
+          ["auto", "scroll"].includes(getComputedStyle(node).overflowY)) return;
+    }
+    const scale = event.deltaMode === WheelEvent.DOM_DELTA_LINE
+      ? 16
+      : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
+        ? window.innerHeight
+        : 1;
+    const delta = event.deltaY * scale;
+    const maxScroll = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+    const available = delta > 0 ? maxScroll - scroller.scrollTop : scroller.scrollTop;
+    const requested = Math.abs(delta);
+    if (requested <= available + 0.5) return;
+
+    // The Dashboard can own the scroll surface outside this embedded card.
+    // Let the browser chain to a scrollable composed ancestor before falling
+    // back to the document for a standalone card at its boundary.
+    const path = event.composedPath();
+    for (let index = path.indexOf(scroller) + 1; index < path.length; index++) {
+      const node = path[index];
+      if (!(node instanceof HTMLElement) ||
+          !["auto", "scroll"].includes(getComputedStyle(node).overflowY)) continue;
+      const extent = Math.max(0, node.scrollHeight - node.clientHeight);
+      if (delta > 0 ? node.scrollTop < extent : node.scrollTop > 0) return;
+    }
+
+    const consumed = Math.max(0, available);
+    scroller.scrollTop = delta > 0 ? maxScroll : 0;
+    const remainder = Math.max(0, requested - consumed) * Math.sign(delta);
+    if (remainder) window.scrollBy(0, remainder);
+    event.preventDefault();
+  }, { passive: false });
+}
+
+/** Saved messages keep the icon available. Only unread messages get a badge. */
+export function renderMailboxIndicator(button, counter, available, unread) {
+  button.hidden = !available;
+  const count = Number(unread);
+  const value = available && Number.isSafeInteger(count) && count > 0 ? count : 0;
+  if (counter) {
+    counter.hidden = !value;
+    counter.textContent = value ? String(value) : "";
+  }
+  return value;
+}
+
+function mailboxButton(label, icon, handler, caption = "") {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  const glyph = document.createElement("ha-icon");
+  glyph.setAttribute("icon", icon);
+  glyph.setAttribute("aria-hidden", "true");
+  button.append(glyph);
+  if (caption) button.append(caption);
+  button.onclick = handler;
+  return button;
+}
+
+function mailboxToolbar(translate, onBack) {
+  const toolbar = document.createElement("div");
+  toolbar.className = "mailbox-reader-tools";
+  const back = mailboxButton(translate("Return"), "mdi:arrow-left", onBack, translate("Return"));
+  toolbar.append(back);
+  return { toolbar, back };
+}
+
+export function buildMailboxList(messages, language, translate, { busy, onBack, onOpen, onPlay }) {
+  const page = document.createElement("section");
+  page.className = "mailbox-reader mailbox-list";
+  const { toolbar, back } = mailboxToolbar(translate, onBack);
+  const heading = document.createElement("h3");
+  heading.textContent = translate("Voicemail");
+  toolbar.append(heading);
+  const list = document.createElement("div");
+  list.className = "mailbox-rows";
+  page.append(toolbar, list);
+  const clock = new Intl.DateTimeFormat(language, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  for (const message of messages) {
+    const row = document.createElement("div");
+    row.className = "mailbox-item";
+    const caller = message.caller || translate("Unknown");
+    const date = new Date(message.created_at * 1000);
+    const valid = Number.isFinite(date.getTime());
+    const label = valid ? `${caller}, ${date.toLocaleString(language)}` : caller;
+    const transcript = message.transcription?.status === "complete" && message.transcription.text;
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "mailbox-preview";
+    open.dataset.messageId = message.id;
+    open.disabled = busy;
+    open.setAttribute("aria-label", `${translate(transcript ? "Read transcript" : "Voicemail")}: ${label}`);
+    open.title = label;
+    open.onclick = () => onOpen(message, !!transcript);
+    const meta = document.createElement("span");
+    meta.className = "mailbox-meta";
+    if (!message.read) meta.classList.add("unread");
+    if (valid) {
+      const time = document.createElement("time");
+      time.dateTime = date.toISOString();
+      time.textContent = clock.format(date);
+      meta.append(time);
+    }
+    const sender = document.createElement("bdi");
+    sender.textContent = caller;
+    meta.append(sender);
+    open.append(meta);
+    if (transcript) {
+      const preview = document.createElement("span");
+      preview.className = "mailbox-excerpt";
+      preview.dir = "auto";
+      preview.textContent = transcript;
+      open.append(preview);
+    }
+    const play = mailboxButton(`${translate("Listen")}: ${label}`, "mdi:play", () => onPlay(message));
+    play.className = "mailbox-play";
+    play.disabled = busy;
+    row.append(open, play);
+    list.append(row);
+  }
+  return { page, list, back };
+}
+
+// Keep the reader in the same card and tab order. Only the transcript body
+// scrolls, so both navigation and deletion stay reachable on short cards.
+export function buildMailboxReader(message, language, translate, onBack, onDelete, onPlay) {
+  const article = document.createElement("article");
+  article.className = "mailbox-reader";
+  article.setAttribute("aria-labelledby", "voip-message-caller");
+  const { toolbar, back } = mailboxToolbar(translate, onBack);
+  back.title = translate("Back to messages");
+  const remove = mailboxButton(translate("Delete"), "mdi:delete-outline", onDelete, translate("Delete"));
+  remove.className = "mailbox-delete";
+  toolbar.append(remove);
+  const sender = document.createElement("h3");
+  sender.id = "voip-message-caller";
+  sender.dir = "auto";
+  sender.textContent = message.caller || translate("Unknown");
+  const time = document.createElement("time");
+  const date = new Date(message.created_at * 1000);
+  if (Number.isFinite(date.getTime())) {
+    time.dateTime = date.toISOString();
+    time.textContent = date.toLocaleString(language);
+  }
+  const body = document.createElement("p");
+  body.tabIndex = 0;
+  body.dir = "auto";
+  body.textContent = message.transcription?.text ||
+    (message.transcription?.status === "failed" ? translate("Transcription unavailable") : "");
+  const play = mailboxButton(translate("Listen"), "mdi:play", onPlay, translate("Listen"));
+  play.className = "mailbox-play";
+  article.append(toolbar, sender, time);
+  if (body.textContent) article.append(body);
+  if (!message.transcription?.text) article.append(play);
+  return { article, message, back, remove, play };
+}
+
+function buildMembershipControls(id, title, translate) {
+  const row = document.createElement("div");
+  row.className = "account-group-row";
+  const label = document.createElement("span");
+  label.id = `${id}-label`;
+  label.textContent = translate(title);
+  const root = document.createElement("details");
+  root.id = id;
+  root.className = "membership-choice";
+  root.setAttribute("role", "group");
+  root.setAttribute("aria-labelledby", label.id);
+  const summary = document.createElement("summary");
+  summary.textContent = translate("Choose groups");
+  const options = document.createElement("div");
+  options.className = "membership-options";
+  root.append(summary, options);
+  row.append(label, root);
+  return { row, root, summary, options };
+}
+
+function buildMediaDeviceControls(prefix, translate = (value) => value) {
+  const root = document.createElement("section");
+  root.className = "media-device-controls";
+  const heading = document.createElement("div");
+  heading.className = "media-device-heading";
+  heading.textContent = translate("Media devices");
+  root.appendChild(heading);
+
+  const rows = {};
+  for (const [kind, label] of [
+    ["audioinput", "Microphone"],
+    ["audiooutput", "Speaker"],
+    ["videoinput", "Camera"],
+  ]) {
+    const row = document.createElement("label");
+    row.className = "media-device-row";
+    row.htmlFor = `${prefix}-${kind}`;
+    const text = document.createElement("span");
+    text.textContent = translate(label);
+    const select = document.createElement("select");
+    select.id = `${prefix}-${kind}`;
+    select.dataset.kind = kind;
+    row.appendChild(text);
+    row.appendChild(select);
+    root.appendChild(row);
+    rows[kind] = { row, select };
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "media-device-actions";
+  const accessBtn = document.createElement("button");
+  accessBtn.type = "button";
+  accessBtn.textContent = translate("Allow media access");
+  const cycleCameraBtn = document.createElement("button");
+  cycleCameraBtn.type = "button";
+  cycleCameraBtn.textContent = translate("Switch camera");
+  actions.appendChild(accessBtn);
+  actions.appendChild(cycleCameraBtn);
+  root.appendChild(actions);
+
+  const status = document.createElement("div");
+  status.className = "media-device-status";
+  status.setAttribute("role", "status");
+  root.appendChild(status);
+  return { root, rows, accessBtn, cycleCameraBtn, status, optionsKey: "" };
+}
+
+export function buildMainCardSkeleton(cardVersion) {
+    const translate = (value) => this._t ? this._t(value) : value;
+    const root = this.shadowRoot;
+    root.replaceChildren();
+    this._accountTargetOptionsKey = null;
+
+    const style = document.createElement("style");
+    style.textContent = `
+      :host {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: 100%;
+        min-height: 0;
+        overflow: visible;
+        --voip-stack-card-surface: var(--ha-card-background, var(--card-background-color, white));
+        --voip-control-surface: transparent;
+        --voip-control-hover-surface: var(--secondary-background-color, rgba(127, 127, 127, 0.12));
+      }
+      .card {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        /* Let wheel/touchpad scrolling chain back to the HA dashboard when
+         * this card has no remaining vertical overflow. Interactive controls
+         * still receive their normal pointer/click events. */
+        overscroll-behavior-y: auto;
+        padding: var(--voip-fluid-space, 16px);
+        position: relative;
+        isolation: isolate;
+        /* Native ha-card transitions include padding. Keep responsive geometry
+         * immediate so the first gesture sees the final scroll surface. */
+        transition-property: background-color, border-color, box-shadow, color;
+      }
+      .card:not(.video-active) { scrollbar-gutter: stable; }
+      /* :where() keeps this generic stacking rule below state-specific
+       * positioning in the cascade. Chained :not(.class) selectors otherwise
+       * contribute three class weights and can pin the video call bar back
+       * into normal flex flow instead of its absolute bottom layer. */
+      .card > :where(:not(.video-canvas):not(.native-camera):not(.video-shade)) {
+        position: relative;
+        z-index: 2;
+      }
+      .video-canvas {
+        position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%;
+        max-width: 100%; max-height: 100%; object-fit: contain; object-position: center; background: #000;
+        border-radius: inherit; pointer-events: none;
+      }
+      /* Center the complete decoded frame above the actual call controls. */
+      .video-active:not(.settings-open) .video-canvas {
+        height: max(0px, calc(100% - var(--voip-video-controls-height, 0px)));
+      }
+      .native-camera {
+        position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%;
+        overflow: hidden; background: #000; border-radius: inherit;
+        pointer-events: none;
+      }
+      .native-camera > .native-camera-card {
+        display: block; width: 100%; height: 100%; margin: 0;
+      }
+      .video-canvas[hidden], .native-camera[hidden], .video-shade[hidden] { display: none; }
+      .video-shade {
+        position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        border-radius: inherit;
+        background: linear-gradient(to bottom, rgba(0,0,0,.42), rgba(0,0,0,.08) 42%, rgba(0,0,0,.60));
+      }
+      /* Keep the exact Lovelace slot geometry when video appears. Absolute
+       * media/control layers do not provide intrinsic height, so retain the
+       * configured 100% height and only use 280px as the auto-row fallback. */
+      .card.video-active { overflow: hidden; background: #000; min-height: 280px; }
+      @supports (contain-intrinsic-block-size: 280px) {
+        .card.video-active {
+          min-height: 0; contain: size;
+          contain-intrinsic-block-size: var(--voip-video-intrinsic-height, 280px);
+        }
+      }
+      .video-active .header,
+      .video-active .destination-label,
+      .video-active .destination-value,
+      .video-active .status,
+      .video-active .status-reason,
+      .video-active .stats { color: white; text-shadow: 0 1px 3px rgba(0,0,0,.9); }
+      ha-card.card.video-active > .button-container {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        min-height: 50px;
+        height: clamp(50px, 16%, 58px);
+        margin: 0;
+        padding: 0;
+        align-items: stretch;
+      }
+      .video-active .destination-row,
+      .video-active .status,
+      .video-active .status-reason { display: none; }
+      .header { font-size: 1.2em; font-weight: 500; margin-bottom: var(--voip-fluid-space, 16px); color: var(--primary-text-color); text-align: center; }
+      .header[hidden] { display: none; }
+
+      .destination-row {
+        display: flex; align-items: center; justify-content: center;
+        gap: 12px; margin-bottom: var(--voip-fluid-space, 16px);
+      }
+      .destination-row[hidden] { display: none; }
+      .nav-btn {
+        width: 36px; height: 36px; border-radius: 50%;
+        border: 1px solid var(--divider-color, #ccc);
+        background: var(--voip-control-surface);
+        background-color: var(--voip-control-surface);
+        color: var(--primary-text-color); cursor: pointer;
+        font-size: 1.2em; display: flex; align-items: center; justify-content: center;
+      }
+      .nav-btn:hover { background: var(--voip-control-hover-surface); }
+      .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+      .destination-value {
+        flex: 1; text-align: center; font-size: 1.1em; font-weight: 500;
+        color: var(--primary-text-color); padding: 8px 0;
+      }
+      .destination-value.selecting { padding: 0; }
+      .destination-value.selecting .destination-text { display: none; }
+      .destination-select {
+        width: 100%; box-sizing: border-box; padding: 8px;
+        border: 1px solid var(--divider-color, #ccc);
+        border-radius: 4px; background: var(--voip-control-surface);
+        background-color: var(--voip-control-surface);
+        color: var(--primary-text-color); font-size: 0.95em;
+        box-shadow: none;
+      }
+      /* Native select popups are painted outside the shadow/card surface.
+       * Chromium can otherwise combine the OS white popup with HA's dark-theme
+       * white text. Keep the closed control themed, but give popup rows a
+       * matched system foreground/background pair. */
+      .destination-select option {
+        color: CanvasText;
+        background-color: Canvas;
+      }
+      .destination-select[hidden] { display: none; }
+      .destination-label {
+        font-size: 0.75em; color: var(--secondary-text-color);
+        display: block; margin-bottom: 2px;
+      }
+      .keypad-panel {
+        margin: -4px 0 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .keypad-panel[hidden] { display: none; }
+      .video-active:not(.settings-open) .keypad-panel {
+        min-height: 0;
+        max-height: var(--voip-video-keypad-height, 100%);
+        overflow-y: auto;
+        margin-bottom: 0;
+      }
+      .keypad-input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        border: 1px solid var(--divider-color, #ccc);
+        border-radius: 6px;
+        background: var(--voip-control-surface);
+        color: var(--primary-text-color);
+        font-size: 1.05em;
+        text-align: center;
+        color-scheme: light dark;
+      }
+      .keypad-grid[hidden] { display: none; }
+      .keypad-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .keypad-key {
+        min-height: 42px;
+        border: 1px solid var(--divider-color, #ccc);
+        border-radius: 8px;
+        background: var(--voip-control-surface);
+        color: var(--primary-text-color);
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .keypad-key:hover { background: var(--voip-control-hover-surface); }
+      .keypad-key:disabled { opacity: 0.5; cursor: not-allowed; }
+
+      .button-container {
+        display: flex;
+        flex: 1 1 auto;
+        min-height: var(--voip-button-size, 100px);
+        align-items: center;
+        justify-content: center;
+        gap: max(8px, var(--voip-fluid-space, 16px));
+        margin-bottom: var(--voip-fluid-space, 16px);
+      }
+      .offline-panel {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 8px; min-height: 132px; margin-bottom: 14px;
+        color: var(--error-color, #f44336);
+      }
+      .offline-panel[hidden] { display: none; }
+      .offline-icon ha-icon { --mdc-icon-size: 64px; }
+      .offline-title { font-size: 1.1em; font-weight: 600; color: var(--primary-text-color); }
+      .voip-button {
+        width: var(--voip-button-size, 100px); height: var(--voip-button-size, 100px); border-radius: 50%; border: none; cursor: pointer;
+        font-size: 1em; font-weight: bold; transition: all 0.2s ease;
+        display: flex; align-items: center; justify-content: center;
+      }
+      :host([data-receive-popup]) ha-card.card {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        filter: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      :host([data-receive-popup]) ha-card.card::before { content: none; }
+      :host([data-receive-popup]) .destination-row,
+      :host([data-receive-popup]) .runtime-controls:not(:has([aria-controls="voip-voicemail-panel"]:not([hidden]))),
+      :host([data-receive-popup]) .runtime-controls > :not([aria-controls="voip-voicemail-panel"]),
+      :host([data-receive-popup]) .keypad-panel,
+      :host([data-receive-popup]) .settings-panel,
+      :host([data-receive-popup]) .voip-button.call,
+      :host([data-receive-popup]) .voip-button:not(.answer):not(.decline):not(.hangup) {
+        display: none !important;
+      }
+      .voip-button[hidden] { display: none; }
+      .voip-button.small { width: var(--voip-small-button-size, 80px); height: var(--voip-small-button-size, 80px); font-size: 0.9em; }
+      .card:not(.video-active) .voip-button {
+        box-sizing: border-box;
+        width: max-content;
+        min-width: var(--voip-button-size, 100px);
+        height: auto;
+        aspect-ratio: 1;
+        padding: 12px;
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      .card:not(.video-active) .voip-button.small { min-width: var(--voip-small-button-size, 80px); }
+      .voip-button.call { background: #4caf50; color: white; }
+      .voip-button.answer { background: #4caf50; color: white; animation: ring-pulse 1s 5; }
+      .voip-button.decline { background: #f44336; color: white; animation: ring-pulse 1s 5; }
+      .voip-button.hangup { background: transparent; color: white; }
+      .voip-button.hangup {
+        min-width: 44px;
+        min-height: 44px;
+        position: relative;
+        isolation: isolate;
+        transition: opacity 0.2s ease;
+      }
+      .hangup-pulse {
+        position: absolute;
+        inset: 10%;
+        z-index: -1;
+        border-radius: inherit;
+        background: #f44336;
+        pointer-events: none;
+        transform: scale(var(--voip-hangup-scale, 1));
+        transition: transform 80ms linear;
+      }
+      .hangup-icon, .hangup-copy, .hangup-duration { display: none; }
+      ha-card.card.video-active > .button-container:has(> .hangup:not([hidden])) {
+        box-sizing: border-box;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 8px;
+        padding-right: max(8px, var(--voip-video-actions-space, 0px));
+        overflow: hidden;
+        color: white;
+        background: linear-gradient(90deg, rgba(122, 5, 5, .24), rgba(230, 35, 35, .18));
+        -webkit-backdrop-filter: blur(8px) saturate(1.12);
+        backdrop-filter: blur(8px) saturate(1.12);
+        box-shadow: 0 -1px 0 rgba(255,255,255,.18), 0 -8px 30px rgba(0,0,0,.24);
+      }
+      .video-active .voip-button.hangup {
+        box-sizing: border-box;
+        flex: 0 0 48px;
+        width: 48px;
+        height: 100%;
+        padding: 0;
+        border-radius: 0;
+      }
+      .button-container > .hangup[hidden] ~ :is(.hangup-copy, .hangup-stats, .hangup-duration) {
+        display: none;
+      }
+      .video-active .hangup-pulse { display: none; }
+      .video-active .hangup-label { display: none; }
+      .video-active .hangup-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transform: scale(var(--voip-hangup-scale, 1));
+        transition: transform 80ms linear;
+      }
+      .video-active .hangup-icon ha-icon { --mdc-icon-size: 28px; }
+      .video-active .hangup-copy {
+        pointer-events: none;
+        display: flex;
+        flex: 1 1 auto;
+        min-width: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        font-weight: 500;
+        line-height: 1.15;
+      }
+      .video-active .hangup-state { font-size: .82rem; opacity: .82; }
+      .video-active .hangup-peer {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: .98rem;
+      }
+      .video-active .hangup-duration {
+        pointer-events: none;
+        display: block;
+        flex: 0 0 auto;
+        margin-left: auto;
+        font-variant-numeric: tabular-nums;
+        font-size: 1rem;
+        letter-spacing: .03em;
+      }
+      .hangup-stats { display: none; }
+      .video-active .hangup-stats:not([hidden]) {
+        pointer-events: none;
+        display: block;
+        flex: 1 1 auto;
+        min-width: 0;
+        margin: 0 8px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: center;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: clamp(.56rem, 1.5vw, .68rem);
+        font-weight: 500;
+        opacity: .9;
+      }
+      .voip-button:disabled { opacity: 0.5; cursor: not-allowed; animation: none; }
+      @keyframes ring-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+      .status { text-align: center; color: var(--secondary-text-color); font-size: 0.9em; }
+      .status-reason { text-align: center; color: var(--secondary-text-color); font-size: 0.85em; margin-top: 4px; padding: 0 12px; word-wrap: break-word; }
+      .status-reason[hidden] { display: none; }
+      .status-indicator { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+      .status-indicator.in_call { background: #4caf50; }
+      .status-indicator.idle { background: #9e9e9e; }
+      .status-indicator.unavailable { background: #f44336; }
+      .status-indicator.transitioning { background: #ff9800; animation: blink 0.5s 10; }
+      .status-indicator.ringing { background: #ff9800; animation: blink 0.5s 10; }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+      .stats { font-size: 0.75em; color: #666; margin-top: 8px; text-align: center; }
+      .video-active .stats { display: none; }
+      .error { color: #f44336; font-size: 0.85em; text-align: center; margin-top: 8px; }
+      .settings-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin: 10px auto 0;
+        border: 1px solid var(--divider-color, #ccc);
+        border-radius: 6px;
+        background: var(--voip-control-surface);
+        color: var(--primary-text-color);
+        padding: 6px 12px;
+        cursor: pointer;
+        font-size: 0.85em;
+      }
+      .settings-btn[hidden] { display: none; }
+      .runtime-controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .runtime-controls[hidden] { display: none; }
+      .card:not(.video-active) > .button-container:has(> .audio-call-summary:not([hidden])) {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .audio-call-summary {
+        text-align: center;
+        color: var(--primary-text-color, inherit);
+        font-size: 1.1rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .audio-call-summary[hidden] { display: none; }
+      .card > .phone-activity {
+        position: absolute;
+        top: 0;
+        overflow: auto;
+        overscroll-behavior: contain;
+        pointer-events: auto;
+        width: calc(50% - 2 * var(--voip-fluid-space, 16px));
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: .85em;
+      }
+      .phone-activity[hidden] { display: none; }
+      .parking-activity { left: var(--voip-fluid-space, 16px); }
+      .dialog-activity { right: var(--voip-fluid-space, 16px); }
+      .phone-activity li {
+        margin-bottom: var(--voip-fluid-space, 16px);
+        display: flex;
+        align-items: baseline;
+        gap: .4em;
+        width: max-content;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+      .phone-activity li::before { content: "\\2022"; flex: none; }
+      .dialog-activity li { margin-left: auto; flex-direction: row-reverse; text-align: right; }
+      .phone-activity span { min-width: 0; }
+
+      .runtime-controls .settings-btn {
+        border: 0;
+        background: transparent;
+      }
+      .settings-panel {
+        margin-top: 10px;
+        padding: 8px 10px;
+        border-top: 1px solid var(--divider-color, #ddd);
+        background: var(--voip-stack-card-surface);
+        text-align: left;
+      }
+      .settings-panel[hidden] { display: none; }
+      .runtime-controls .settings-label { display: none; }
+      .microphone-control[aria-pressed="true"] { color: var(--warning-color, #e9b542); }
+      .settings-label-icon {
+        display: inline-flex;
+        vertical-align: middle;
+        --mdc-icon-size: 23px;
+      }
+      .video-active:not(.settings-open) .runtime-controls {
+        flex-wrap: nowrap;
+        position: absolute;
+        z-index: 4;
+        right: 8px;
+        gap: 2px;
+        bottom: 0;
+        height: clamp(50px, 16%, 58px);
+        margin: 0;
+      }
+      .video-active:not(.settings-open) .runtime-controls .settings-btn {
+        width: var(--voip-video-control-size, 36px);
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        color: white;
+        background: transparent;
+      }
+      .video-active:not(.settings-open) .runtime-controls .settings-label { display: none; }
+      .video-active:not(.settings-open) .runtime-controls .settings-label-icon {
+        display: inline-flex;
+        --mdc-icon-size: 23px;
+      }
+      .card.settings-open {
+        overflow: auto;
+        background: var(--voip-stack-card-surface);
+      }
+      .card.settings-open > :not(.header):not(.runtime-controls):not(.settings-panel) {
+        display: none !important;
+      }
+      .card.settings-open .header { display: block; margin-bottom: 4px; }
+      .card.settings-open .header {
+        color: var(--primary-text-color);
+        text-shadow: none;
+      }
+      .card.settings-open .runtime-controls { order: 1; margin-top: 0; }
+      .card.settings-open .settings-panel {
+        order: 2;
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 8px;
+      }
+      /* The Dashboard owns its header and navigation. Keep native actions
+       * available to that owner without drawing a second toolbar. */
+      .card.dashboard-inline-controls {
+        height: auto;
+      }
+      .card.dashboard-inline-controls > :not(.runtime-controls),
+      .card.dashboard-inline-controls .runtime-controls [aria-controls="voip-keypad-panel"],
+      .card.dashboard-inline-controls .runtime-controls [aria-controls="voip-settings-panel"] {
+        display: none !important;
+      }
+      .card.dashboard-inline-controls .runtime-controls {
+        margin-top: 0;
+      }
+      .mailbox-list .mailbox-reader-tools { margin-bottom: 4px; }
+      .mailbox-list .mailbox-reader-tools h3 { font-size: 1em; margin-inline-end: 8px; }
+      .mailbox-rows { min-height: 0; overflow-y: auto; padding: 3px; }
+      .mailbox-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 46px;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .mailbox-item + .mailbox-item { margin-top: 8px; }
+      .mailbox-preview, .mailbox-play {
+        display: flex;
+        justify-content: center;
+        min-width: 0;
+        min-height: 46px;
+        margin: 0;
+        border: 1px solid var(--divider-color, #bbb);
+        border-radius: 10px;
+        font: inherit;
+        cursor: pointer;
+        color: var(--primary-text-color);
+        background: var(--voip-control-surface);
+      }
+      .mailbox-preview {
+        flex-direction: column;
+        padding: 8px 10px;
+        gap: 4px;
+        text-align: start;
+      }
+      .mailbox-meta { display: flex; align-items: center; gap: 9px; font-weight: 500; }
+      .mailbox-meta time {
+        font-size: .88em;
+        font-variant-numeric: tabular-nums;
+        color: var(--secondary-text-color);
+      }
+      .mailbox-meta.unread time { color: var(--primary-color, #1976d2); }
+      .mailbox-meta.unread::before {
+        content: ""; flex: 0 0 7px; height: 7px; border-radius: 50%;
+        background: var(--primary-color, #1976d2);
+      }
+      .mailbox-meta bdi, .mailbox-excerpt {
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .mailbox-excerpt { color: var(--secondary-text-color); font-size: .92em; }
+      .mailbox-play {
+        align-items: center;
+        padding: 0;
+        gap: 6px;
+        color: var(--primary-color, #1976d2);
+        --mdc-icon-size: 26px;
+      }
+      article .mailbox-play { margin-top: 12px; }
+      .mailbox-preview:hover, .mailbox-play:hover { background: var(--voip-control-hover-surface); }
+      .mailbox-reader button:disabled { opacity: .5; cursor: default; }
+      .card.mailbox-reading > :not(#voip-voicemail-panel):not(.error),
+      .card.mailbox-reading > .error:empty { display: none !important; }
+      .card.mailbox-reading > #voip-voicemail-panel:not([hidden]) {
+        display: flex;
+        flex: 1 1 auto;
+        min-height: 0;
+        min-width: 0;
+      }
+      .mailbox-reader {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        max-width: 68ch;
+        margin-inline: auto;
+        color: var(--primary-text-color);
+        text-align: start;
+        overflow-wrap: anywhere;
+      }
+      .mailbox-reader-tools {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid var(--divider-color, #bbb);
+      }
+      .mailbox-reader-tools button {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 4px 8px;
+        border: 0;
+        border-radius: 8px;
+        color: var(--primary-color, #1976d2);
+        font: inherit;
+        font-weight: 500;
+        background: transparent;
+        cursor: pointer;
+      }
+      .mailbox-reader-tools ha-icon { --mdc-icon-size: 20px; }
+      .mailbox-reader-tools .mailbox-delete { color: var(--error-color, #c62828); }
+      .mailbox-reader-tools button:hover { background: var(--voip-control-hover-surface); }
+      .mailbox-reader :focus-visible { outline: 2px solid var(--primary-color, #1976d2); outline-offset: -2px; }
+      .mailbox-reader h3 {
+        margin: 0;
+        font-size: 1.12em;
+        line-height: 1.3;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .mailbox-reader time { margin-top: 3px; font-size: .88em; color: var(--secondary-text-color); }
+      .mailbox-reader p {
+        margin: 12px 0 0;
+        padding: 2px 3px;
+        min-height: 2.8em;
+        max-height: 28rem;
+        line-height: 1.55;
+        white-space: pre-wrap;
+        overflow-y: auto;
+        user-select: text;
+      }
+      .voicemail-count[hidden] { display: none; }
+      .voicemail-count {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 1.3em; padding: 1px 4px; border-radius: 999px;
+        background: var(--error-color, #db4437); color: white; font-size: 12px;
+      }
+      .card.dashboard-inline-options {
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+      }
+      .card.dashboard-inline-options > .header,
+      .card.dashboard-inline-options > .runtime-controls {
+        display: none !important;
+      }
+      .card.dashboard-inline-options .settings-panel {
+        margin-top: 0;
+        border-top: 0;
+        background: transparent;
+      }
+      .media-device-controls { margin-top: 10px; }
+      .media-device-heading {
+        color: var(--primary-text-color);
+        font-size: .9em;
+        font-weight: 600;
+      }
+      .media-device-row {
+        display: grid;
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr);
+        gap: 8px;
+        align-items: center;
+        margin-top: 8px;
+        color: var(--secondary-text-color);
+        font-size: .85em;
+      }
+      .media-device-row[hidden] { display: none; }
+      .media-device-row select {
+        width: 100%;
+        min-width: 0;
+        padding: 5px;
+        color: var(--primary-text-color);
+        background: var(--voip-stack-card-surface);
+        border: 1px solid var(--divider-color, #ccc);
+        border-radius: 5px;
+      }
+      .media-device-row option { color: CanvasText; background: Canvas; }
+      .media-device-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .media-device-actions button {
+        border: 1px solid var(--divider-color, #ccc);
+        border-radius: 6px;
+        padding: 5px 9px;
+        background: var(--voip-control-surface);
+        color: var(--primary-text-color);
+        cursor: pointer;
+      }
+      .media-device-actions button[hidden] { display: none; }
+      .media-device-status {
+        min-height: 1em;
+        margin-top: 6px;
+        color: var(--secondary-text-color);
+        font-size: .76em;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hangup-pulse, .hangup-icon { transform: none !important; transition: none; }
+      }
+      .auto-answer-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 8px; margin-top: 8px; font-size: 0.85em; color: var(--secondary-text-color);
+      }
+      .auto-answer-row[hidden] { display: none; }
+      .auto-answer-row input {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        margin: 0;
+        cursor: pointer;
+        accent-color: var(--primary-color);
+      }
+      .auto-answer-row label {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        cursor: pointer;
+        user-select: none;
+      }
+      .account-groups-panel { width: 100%; }
+      .account-groups-panel[hidden] { display: none; }
+      .account-group-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+        gap: 8px;
+        align-items: center;
+        margin-top: 8px;
+        font-size: 0.85em;
+        color: var(--secondary-text-color);
+      }
+      .account-group-row label { min-width: 0; text-align: left; }
+      .paging-group-row[hidden] { display: none; }
+      .paging-group-hint { grid-column: 1 / -1; font-size: 0.9em; }
+      .membership-choice { min-width: 0; border: 1px solid var(--divider-color); border-radius: 6px; }
+      .membership-choice summary { padding: 8px; cursor: pointer; overflow-wrap: anywhere; }
+      .membership-options { max-height: 12rem; overflow-y: auto; padding: 0 8px 8px; }
+      .membership-options label { display: flex; align-items: center; gap: 8px; padding: 6px 0; cursor: pointer; overflow-wrap: anywhere; }
+      .account-group-row .membership-options input { width: auto; flex: 0 0 auto; margin: 0; }
+      .account-group-row input,
+      .account-group-row select {
+        width: 100%;
+        min-width: 0;
+        font-size: 0.95em;
+      }
+      .card.layout-compact { padding: 10px 12px; }
+      .layout-compact .header { margin-bottom: 8px; }
+      .layout-compact .destination-row { margin-bottom: 8px; }
+      .layout-compact .destination-value { padding: 4px 0; }
+      .layout-compact .button-container { gap: 12px; margin-bottom: 8px; }
+      .layout-compact .offline-panel { min-height: 82px; margin-bottom: 8px; }
+      .layout-compact .offline-icon ha-icon { --mdc-icon-size: 42px; }
+      .layout-compact .runtime-controls { margin-top: 6px; }
+      .layout-compact .settings-btn { margin-top: 6px; padding: 4px 10px; }
+      .layout-compact .stats, .layout-compact .error, .layout-compact .version { margin-top: 4px; }
+      .card.layout-short { padding: 8px 10px; }
+      .layout-short .header { font-size: 1.05em; margin-bottom: 4px; }
+      .layout-short .destination-row { margin-bottom: 4px; }
+      .layout-short .destination-label { display: none; }
+      .layout-short .button-container { margin-bottom: 4px; }
+      .layout-short .voip-button { font-size: .85em; }
+      .layout-short .offline-panel { min-height: 64px; gap: 3px; margin-bottom: 4px; }
+      .layout-short .offline-icon ha-icon { --mdc-icon-size: 32px; }
+      .layout-short .runtime-controls { margin-top: 4px; }
+      .layout-narrow .button-container { gap: 8px; }
+      .version { font-size: 0.75em; color: var(--secondary-text-color, #999); text-align: right; margin-top: 8px; }
+    `;
+    root.appendChild(style);
+
+    const card = document.createElement("ha-card");
+    card.className = "card";
+    installWheelScrollHandoff(card);
+
+    const videoCanvas = document.createElement("canvas");
+    videoCanvas.className = "video-canvas";
+    videoCanvas.hidden = true;
+    videoCanvas.setAttribute("aria-label", translate("Remote SIP video"));
+    const videoShade = document.createElement("div");
+    videoShade.className = "video-shade";
+    videoShade.hidden = true;
+    const nativeCameraHost = document.createElement("div");
+    nativeCameraHost.className = "native-camera";
+    nativeCameraHost.hidden = true;
+    card.appendChild(videoCanvas);
+    card.appendChild(nativeCameraHost);
+    card.appendChild(videoShade);
+
+    const header = document.createElement("div");
+    header.className = "header";
+    const headerName = document.createTextNode("");
+    header.appendChild(headerName);
+    card.appendChild(header);
+
+    // Destination row
+    const destRow = document.createElement("div");
+    destRow.className = "destination-row";
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "nav-btn";
+    prevBtn.title = translate("Previous");
+    prevBtn.setAttribute("aria-label", translate("Previous destination"));
+    prevBtn.textContent = "<";
+    const destValueWrap = document.createElement("div");
+    destValueWrap.className = "destination-value";
+    const destLabel = document.createElement("span");
+    destLabel.className = "destination-label";
+    destLabel.textContent = translate("Destination");
+    destValueWrap.appendChild(destLabel);
+    const destValue = document.createTextNode("");
+    const destText = document.createElement("span");
+    destText.className = "destination-text";
+    destText.appendChild(destValue);
+    destValueWrap.appendChild(destText);
+    const destSelect = document.createElement("select");
+    destSelect.className = "destination-select";
+    destSelect.setAttribute("aria-label", translate("Destination"));
+    destSelect.hidden = true;
+    destValueWrap.appendChild(destSelect);
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "nav-btn";
+    nextBtn.title = translate("Next");
+    nextBtn.setAttribute("aria-label", translate("Next destination"));
+    nextBtn.textContent = ">";
+    destRow.appendChild(prevBtn);
+    destRow.appendChild(destValueWrap);
+    destRow.appendChild(nextBtn);
+    card.appendChild(destRow);
+
+    const keypadPanel = document.createElement("div");
+    keypadPanel.className = "keypad-panel";
+    keypadPanel.id = "voip-keypad-panel";
+    keypadPanel.hidden = true;
+    const keypadInput = document.createElement("input");
+    keypadInput.className = "keypad-input";
+    keypadInput.type = "text";
+    keypadInput.inputMode = "tel";
+    keypadInput.autocomplete = "off";
+    keypadInput.spellcheck = false;
+    keypadInput.placeholder = translate("Number, name or SIP URI");
+    keypadInput.setAttribute("aria-label", translate("Number, name or SIP URI"));
+    keypadPanel.appendChild(keypadInput);
+    const keypadGrid = document.createElement("div");
+    keypadGrid.className = "keypad-grid";
+    const keypadKeys = {};
+    for (const key of ["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#", "Clear", "⌫"]) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "keypad-key";
+      btn.textContent = translate(key);
+      if (key === "Clear") btn.setAttribute("aria-label", translate("Clear destination"));
+      if (key === "⌫") btn.setAttribute("aria-label", translate("Delete last character"));
+      keypadKeys[key] = btn;
+      keypadGrid.appendChild(btn);
+    }
+    keypadPanel.appendChild(keypadGrid);
+    card.appendChild(keypadPanel);
+
+    const offlinePanel = document.createElement("div");
+    offlinePanel.className = "offline-panel";
+    offlinePanel.setAttribute("role", "status");
+    offlinePanel.hidden = true;
+    const offlineIcon = document.createElement("div");
+    offlineIcon.className = "offline-icon";
+    const offlineHaIcon = document.createElement("ha-icon");
+    offlineHaIcon.setAttribute("icon", "mdi:phone-off");
+    offlineIcon.appendChild(offlineHaIcon);
+    const offlineTitle = document.createElement("div");
+    offlineTitle.className = "offline-title";
+    offlineTitle.textContent = translate("ESP unavailable");
+    offlinePanel.appendChild(offlineIcon);
+    offlinePanel.appendChild(offlineTitle);
+    card.appendChild(offlinePanel);
+
+    const audioCallSummary = document.createElement("div");
+    audioCallSummary.className = "audio-call-summary";
+    audioCallSummary.hidden = true;
+    const audioCallDuration = document.createElement("span");
+    audioCallDuration.className = "call-duration";
+    audioCallSummary.appendChild(audioCallDuration);
+
+    // Button container with all four action buttons + a placeholder.
+    // Visibility toggled in _render via [hidden].
+    const buttonContainer = document.createElement("div");
+    buttonContainer.className = "button-container";
+    const answerBtn = document.createElement("button");
+    answerBtn.type = "button";
+    answerBtn.className = "voip-button small answer";
+    answerBtn.textContent = translate("Answer");
+    const declineBtn = document.createElement("button");
+    declineBtn.type = "button";
+    declineBtn.className = "voip-button small decline";
+    declineBtn.textContent = translate("Decline");
+    const hangupBtn = document.createElement("button");
+    hangupBtn.type = "button";
+    hangupBtn.className = "voip-button hangup";
+    hangupBtn.setAttribute("aria-label", translate("Hang up call"));
+    const hangupPulse = document.createElement("span");
+    hangupPulse.className = "hangup-pulse";
+    hangupPulse.setAttribute("aria-hidden", "true");
+    hangupBtn.appendChild(hangupPulse);
+    const hangupLabel = document.createElement("span");
+    hangupLabel.className = "hangup-label";
+    hangupLabel.textContent = translate("Hang up");
+    const hangupIcon = document.createElement("span");
+    hangupIcon.className = "hangup-icon";
+    const hangupHaIcon = document.createElement("ha-icon");
+    hangupHaIcon.setAttribute("icon", "mdi:phone-hangup");
+    hangupIcon.appendChild(hangupHaIcon);
+    const hangupCopy = document.createElement("span");
+    hangupCopy.className = "hangup-copy";
+    const hangupState = document.createElement("span");
+    hangupState.className = "hangup-state";
+    hangupState.textContent = translate("In call");
+    const hangupPeer = document.createElement("span");
+    hangupPeer.className = "hangup-peer";
+    hangupCopy.appendChild(hangupState);
+    hangupCopy.appendChild(hangupPeer);
+    const hangupDuration = document.createElement("span");
+    hangupDuration.className = "hangup-duration";
+    hangupDuration.textContent = "00:00";
+    const hangupStats = document.createElement("span");
+    hangupStats.className = "hangup-stats";
+    hangupStats.hidden = true;
+    hangupBtn.appendChild(hangupLabel);
+    hangupBtn.appendChild(hangupIcon);
+    const callBtn = document.createElement("button");
+    callBtn.type = "button";
+    callBtn.className = "voip-button call";
+    callBtn.textContent = translate("Call");
+    callBtn.setAttribute("aria-label", translate("Call"));
+    callBtn.title = translate("Call");
+    const placeholderBtn = document.createElement("button");
+    placeholderBtn.type = "button";
+    placeholderBtn.className = "voip-button";
+    placeholderBtn.textContent = "...";
+    placeholderBtn.disabled = true;
+    buttonContainer.appendChild(answerBtn);
+    buttonContainer.appendChild(declineBtn);
+    buttonContainer.appendChild(audioCallSummary);
+    buttonContainer.append(hangupBtn, hangupCopy, hangupStats, hangupDuration);
+    buttonContainer.append(callBtn);
+    buttonContainer.appendChild(placeholderBtn);
+    card.appendChild(buttonContainer);
+
+    // Status line + optional reason on its own row
+    const statusRow = document.createElement("div");
+    statusRow.className = "status";
+    statusRow.setAttribute("role", "status");
+    statusRow.setAttribute("aria-live", "polite");
+    const statusIndicator = document.createElement("span");
+    statusIndicator.className = "status-indicator idle";
+    statusRow.appendChild(statusIndicator);
+    statusRow.appendChild(document.createTextNode(" "));
+    const statusText = document.createTextNode("");
+    statusRow.appendChild(statusText);
+    card.appendChild(statusRow);
+
+    const statusReason = document.createElement("div");
+    statusReason.className = "status-reason";
+    statusReason.hidden = true;
+    card.appendChild(statusReason);
+
+    const runtimeControls = document.createElement("div");
+    runtimeControls.className = "runtime-controls";
+
+    const microphoneBtn = document.createElement("button");
+    microphoneBtn.type = "button";
+    microphoneBtn.className = "settings-btn microphone-control";
+    microphoneBtn.hidden = true;
+    const microphoneLabel = document.createElement("span");
+    microphoneLabel.className = "settings-label";
+    const microphoneIcon = document.createElement("ha-icon");
+    microphoneIcon.className = "settings-label-icon";
+    microphoneBtn.append(microphoneIcon, microphoneLabel);
+    microphoneBtn.setAttribute("aria-pressed", "false");
+    runtimeControls.appendChild(microphoneBtn);
+
+    const keypadBtn = document.createElement("button");
+    keypadBtn.type = "button";
+    keypadBtn.className = "settings-btn";
+    const keypadLabel = document.createElement("span");
+    keypadLabel.className = "settings-label";
+    keypadLabel.textContent = translate("Keypad");
+    const keypadIcon = document.createElement("ha-icon");
+    keypadIcon.className = "settings-label-icon";
+    keypadIcon.setAttribute("icon", "mdi:dialpad");
+    keypadBtn.appendChild(keypadLabel);
+    keypadBtn.appendChild(keypadIcon);
+    keypadBtn.setAttribute("aria-label", translate("Keypad"));
+    keypadBtn.setAttribute("aria-controls", "voip-keypad-panel");
+    keypadBtn.setAttribute("aria-expanded", "false");
+    runtimeControls.appendChild(keypadBtn);
+
+    const voicemailBtn = document.createElement("button");
+    voicemailBtn.type = "button";
+    voicemailBtn.className = "settings-btn";
+    const voicemailLabel = document.createElement("span");
+    voicemailLabel.className = "settings-label";
+    voicemailLabel.textContent = translate("Voicemail");
+    const voicemailIcon = document.createElement("ha-icon");
+    voicemailIcon.className = "settings-label-icon";
+    voicemailIcon.setAttribute("icon", "mdi:voicemail");
+    const voicemailCount = document.createElement("span");
+    voicemailCount.className = "voicemail-count";
+    voicemailCount.setAttribute("aria-hidden", "true");
+    voicemailCount.hidden = true;
+    voicemailBtn.append(voicemailLabel, voicemailIcon, voicemailCount);
+    voicemailBtn.setAttribute("aria-label", translate("Voicemail"));
+    voicemailBtn.title = translate("Voicemail");
+    voicemailBtn.hidden = true;
+    voicemailBtn.setAttribute("aria-controls", "voip-voicemail-panel");
+    runtimeControls.appendChild(voicemailBtn);
+    const parkBtn = document.createElement("button");
+    parkBtn.type = "button";
+    parkBtn.className = "settings-btn";
+    const parkLabel = document.createElement("span");
+    parkLabel.className = "settings-label";
+    parkLabel.textContent = translate("Park call");
+    const parkIcon = document.createElement("ha-icon");
+    parkIcon.className = "settings-label-icon";
+    parkIcon.setAttribute("icon", "mdi:parking");
+    parkBtn.append(parkLabel, parkIcon);
+    parkBtn.setAttribute("aria-label", translate("Park call"));
+    parkBtn.title = translate("Park call");
+    parkBtn.hidden = true;
+    runtimeControls.appendChild(parkBtn);
+    const transferBtn = document.createElement("button");
+    const transferHangupBtn = document.createElement("button");
+    for (const [button, icon, label] of [
+      [transferBtn, "mdi:phone-forward", "Transfer call"],
+      [transferHangupBtn, "mdi:phone-hangup", "Hang up call"],
+    ]) {
+      button.type = "button";
+      button.className = "settings-btn";
+      const image = document.createElement("ha-icon");
+      image.className = "settings-label-icon";
+      image.setAttribute("icon", icon);
+      const copy = document.createElement("span");
+      copy.className = "settings-label";
+      copy.textContent = translate(label);
+      button.append(image, copy);
+      button.title = translate(label);
+      button.setAttribute("aria-label", translate(label));
+      button.hidden = true;
+      runtimeControls.appendChild(button);
+    }
+    const recordBtn = document.createElement("button");
+    recordBtn.type = "button";
+    recordBtn.className = "settings-btn";
+    recordBtn.textContent = translate("Record call");
+    recordBtn.hidden = true;
+    runtimeControls.appendChild(recordBtn);
+    const parkingNotice = document.createElement("ul");
+    parkingNotice.className = "phone-activity parking-activity";
+    parkingNotice.hidden = true;
+    parkingNotice.setAttribute("role", "list");
+    parkingNotice.setAttribute("aria-live", "polite");
+    card.appendChild(parkingNotice);
+    const phoneActivity = document.createElement("ul");
+    phoneActivity.className = "phone-activity dialog-activity";
+    phoneActivity.hidden = true;
+    phoneActivity.setAttribute("role", "list");
+    phoneActivity.setAttribute("aria-live", "polite");
+    card.appendChild(phoneActivity);
+    const voicemailPanel = document.createElement("div");
+    voicemailPanel.id = "voip-voicemail-panel";
+    voicemailPanel.hidden = true;
+    voicemailPanel.setAttribute("aria-label", translate("Voicemail"));
+    card.appendChild(voicemailPanel);
+
+    const settingsBtn = document.createElement("button");
+    settingsBtn.type = "button";
+    settingsBtn.className = "settings-btn";
+    const settingsLabel = document.createElement("span");
+    settingsLabel.className = "settings-label";
+    settingsLabel.textContent = translate("Options");
+    const settingsLabelIcon = document.createElement("ha-icon");
+    settingsLabelIcon.className = "settings-label-icon";
+    settingsLabelIcon.setAttribute("icon", "mdi:tune-variant");
+    settingsBtn.appendChild(settingsLabel);
+    settingsBtn.appendChild(settingsLabelIcon);
+    settingsBtn.setAttribute("aria-label", translate("Options"));
+    settingsBtn.title = translate("Options");
+    settingsBtn.setAttribute("aria-controls", "voip-settings-panel");
+    settingsBtn.setAttribute("aria-expanded", "false");
+    runtimeControls.appendChild(settingsBtn);
+    card.appendChild(runtimeControls);
+
+    const settingsPanel = document.createElement("div");
+    settingsPanel.className = "settings-panel";
+    settingsPanel.id = "voip-settings-panel";
+    settingsPanel.hidden = true;
+    const popupSettings = document.createElement("a");
+    popupSettings.textContent = translate("Call popups");
+    popupSettings.className = "popup-settings";
+    settingsPanel.appendChild(popupSettings);
+
+    // Auto-answer toggle
+    const autoAnswerRow = document.createElement("div");
+    autoAnswerRow.className = "auto-answer-row";
+    const autoAnswerCheckbox = document.createElement("input");
+    autoAnswerCheckbox.type = "checkbox";
+    autoAnswerCheckbox.id = "auto-answer-cb";
+    const autoAnswerLabel = document.createElement("label");
+    autoAnswerLabel.htmlFor = "auto-answer-cb";
+    autoAnswerLabel.textContent = translate("Auto Answer");
+    autoAnswerRow.appendChild(autoAnswerCheckbox);
+    autoAnswerRow.appendChild(autoAnswerLabel);
+    settingsPanel.appendChild(autoAnswerRow);
+
+    const dndRow = document.createElement("div");
+    dndRow.className = "auto-answer-row";
+    const dndCheckbox = document.createElement("input");
+    dndCheckbox.type = "checkbox";
+    dndCheckbox.id = "sip-account-dnd-cb";
+    const dndLabel = document.createElement("label");
+    dndLabel.htmlFor = "sip-account-dnd-cb";
+    dndLabel.textContent = translate("Do Not Disturb");
+    dndRow.appendChild(dndCheckbox);
+    dndRow.appendChild(dndLabel);
+    settingsPanel.appendChild(dndRow);
+
+    const mailboxRow = document.createElement("label");
+    mailboxRow.className = "auto-answer-row";
+    mailboxRow.hidden = true;
+    const mailboxCheckbox = document.createElement("input");
+    mailboxCheckbox.type = "checkbox";
+    mailboxRow.appendChild(mailboxCheckbox);
+    const mailboxLabel = document.createElement("span");
+    mailboxLabel.textContent = translate("Enable this phone's mailbox");
+    mailboxRow.appendChild(mailboxLabel);
+    settingsPanel.appendChild(mailboxRow);
+    const mailboxHelp = document.createElement("small");
+    mailboxHelp.textContent = translate("Disabling the mailbox permanently deletes its messages and settings.");
+    mailboxHelp.style.display = "block";
+    mailboxLabel.appendChild(mailboxHelp);
+
+    const ringtoneRow = document.createElement("div");
+    ringtoneRow.className = "auto-answer-row";
+    const ringtoneCheckbox = document.createElement("input");
+    ringtoneCheckbox.type = "checkbox";
+    ringtoneCheckbox.id = "sip-account-ringtone-cb";
+    const ringtoneLabel = document.createElement("label");
+    ringtoneLabel.htmlFor = "sip-account-ringtone-cb";
+    ringtoneLabel.textContent = translate("Ringtone");
+    ringtoneRow.appendChild(ringtoneCheckbox);
+    ringtoneRow.appendChild(ringtoneLabel);
+    settingsPanel.appendChild(ringtoneRow);
+
+    const ringtoneSourceRow = document.createElement("label");
+    ringtoneSourceRow.className = "media-device-row";
+    ringtoneSourceRow.hidden = true;
+    ringtoneSourceRow.textContent = translate("Ringtone sound");
+    const ringtoneSource = document.createElement("select");
+    ringtoneSource.setAttribute("aria-label", translate("Ringtone sound"));
+    ringtoneSourceRow.appendChild(ringtoneSource);
+    settingsPanel.appendChild(ringtoneSourceRow);
+
+    const microphoneAntiAliasRow = document.createElement("div");
+    microphoneAntiAliasRow.className = "auto-answer-row";
+    microphoneAntiAliasRow.hidden = true;
+    const microphoneAntiAliasCheckbox = document.createElement("input");
+    microphoneAntiAliasCheckbox.type = "checkbox";
+    microphoneAntiAliasCheckbox.id = "sip-account-microphone-anti-alias-cb";
+    const microphoneAntiAliasLabel = document.createElement("label");
+    microphoneAntiAliasLabel.htmlFor =
+      "sip-account-microphone-anti-alias-cb";
+    microphoneAntiAliasLabel.textContent = translate("Microphone anti-alias filter");
+    microphoneAntiAliasRow.appendChild(microphoneAntiAliasCheckbox);
+    microphoneAntiAliasRow.appendChild(microphoneAntiAliasLabel);
+    settingsPanel.appendChild(microphoneAntiAliasRow);
+
+    const videoCameraRow = document.createElement("div");
+    videoCameraRow.className = "auto-answer-row";
+    videoCameraRow.hidden = true;
+    const videoCameraCheckbox = document.createElement("input");
+    videoCameraCheckbox.type = "checkbox";
+    videoCameraCheckbox.id = "sip-account-video-camera-cb";
+    const videoCameraLabel = document.createElement("label");
+    videoCameraLabel.htmlFor = "sip-account-video-camera-cb";
+    videoCameraLabel.textContent = translate("Send Camera");
+    videoCameraRow.appendChild(videoCameraCheckbox);
+    videoCameraRow.appendChild(videoCameraLabel);
+    settingsPanel.appendChild(videoCameraRow);
+
+    const idleMediaDevices = buildMediaDeviceControls("voip-settings-media", translate);
+    settingsPanel.appendChild(idleMediaDevices.root);
+
+    const accountGroupsPanel = document.createElement("div");
+    accountGroupsPanel.className = "account-groups-panel";
+    accountGroupsPanel.hidden = true;
+
+    const extensionRow = document.createElement("div");
+    extensionRow.className = "account-group-row";
+    const extensionLabel = document.createElement("label");
+    extensionLabel.htmlFor = "sip-account-extension";
+    extensionLabel.textContent = translate("Extension");
+    const extensionInput = document.createElement("input");
+    extensionInput.type = "text";
+    extensionInput.id = "sip-account-extension";
+    extensionInput.inputMode = "numeric";
+    extensionInput.autocomplete = "off";
+    extensionRow.appendChild(extensionLabel);
+    extensionRow.appendChild(extensionInput);
+    accountGroupsPanel.appendChild(extensionRow);
+
+    const membershipControls = {
+      ring_group: buildMembershipControls("sip-account-ring-group", "Ring Group", translate),
+      conference_group: buildMembershipControls("sip-account-conference-group", "Conference Group", translate),
+      queues: buildMembershipControls("phone-queues", "Queues", translate),
+      paging_groups: buildMembershipControls("phone-paging-groups", "Paging groups", translate),
+    };
+    accountGroupsPanel.append(membershipControls.ring_group.row, membershipControls.queues.row);
+    const queueStates = document.createElement("div");
+    accountGroupsPanel.appendChild(queueStates);
+
+    const pagingGroupRow = membershipControls.paging_groups.row;
+    pagingGroupRow.classList.add("paging-group-row");
+    pagingGroupRow.hidden = true;
+    const pagingGroupHint = document.createElement("div");
+    pagingGroupHint.className = "paging-group-hint";
+    pagingGroupHint.textContent = translate("Choose the existing groups whose announcements this phone should receive.");
+    pagingGroupRow.appendChild(pagingGroupHint);
+    accountGroupsPanel.appendChild(pagingGroupRow);
+
+    accountGroupsPanel.appendChild(membershipControls.conference_group.row);
+
+    const conferenceRingRow = document.createElement("div");
+    conferenceRingRow.className = "auto-answer-row";
+    const conferenceRingCheckbox = document.createElement("input");
+    conferenceRingCheckbox.type = "checkbox";
+    conferenceRingCheckbox.id = "sip-account-conference-ring";
+    const conferenceRingLabel = document.createElement("label");
+    conferenceRingLabel.htmlFor = "sip-account-conference-ring";
+    conferenceRingLabel.textContent = translate("Ring On Conference");
+    conferenceRingRow.appendChild(conferenceRingCheckbox);
+    conferenceRingRow.appendChild(conferenceRingLabel);
+    accountGroupsPanel.appendChild(conferenceRingRow);
+    settingsPanel.appendChild(accountGroupsPanel);
+    const routingPanel = document.createElement("details");
+    routingPanel.hidden = true;
+    routingPanel.className = "account-groups-panel";
+    const routingSummary = document.createElement("summary");
+    routingSummary.textContent = translate("Call routing");
+    routingPanel.appendChild(routingSummary);
+    const routingControls = {};
+    for (const [field, label] of [
+      ["forward_to", "Always forward to"],
+      ["busy_to", "When busy or Do not disturb"],
+      ["unavailable_to", "When unavailable"],
+    ]) {
+      const row = document.createElement("label");
+      row.className = "account-group-row";
+      const title = document.createElement("span");
+      title.textContent = translate(label);
+      const input = document.createElement("input");
+      input.type = "text";
+      input.autocomplete = "off";
+      input.placeholder = translate("Disabled");
+      const options = document.createElement("datalist");
+      options.id = `phone-routing-${field}-options`;
+      input.setAttribute("list", options.id);
+      row.appendChild(title);
+      row.appendChild(input);
+      row.appendChild(options);
+      routingPanel.appendChild(row);
+      routingControls[field] = { input, options };
+    }
+    const trunkRow = document.createElement("label");
+    trunkRow.className = "account-group-row";
+    const trunkLabel = document.createElement("span");
+    trunkLabel.textContent = translate("Outgoing SIP trunk");
+    const trunkSelect = document.createElement("select");
+    trunkRow.appendChild(trunkLabel);
+    trunkRow.appendChild(trunkSelect);
+    routingPanel.appendChild(trunkRow);
+    const ringingControls = {};
+    for (const [field, label, type] of [
+      ["enabled", "Override PBX ringing limit", "checkbox"],
+      ["seconds", "Ringing seconds (0 = unlimited)", "number"],
+      ["action", "When nobody answers", "select"],
+      ["destination", "No-answer destination", "text"],
+    ]) {
+      const row = document.createElement("label");
+      row.className = type === "checkbox" ? "auto-answer-row" : "account-group-row";
+      const title = document.createElement("span");
+      title.textContent = translate(label);
+      const input = document.createElement(type === "select" ? "select" : "input");
+      if (type === "select") {
+        for (const [value, text] of [["none", "Use default no-answer action"], ["hangup", "Hang up"], ["forward", "Forward"], ["voicemail", "Voicemail"]]) {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = translate(text);
+          input.appendChild(option);
+        }
+      } else {
+        input.type = type;
+      }
+      if (type === "number") { input.min = "0"; input.max = "3600"; }
+      row.appendChild(title);
+      row.appendChild(input);
+      if (field === "destination") {
+        input.setAttribute("list", routingControls.forward_to.options.id);
+      }
+      routingPanel.appendChild(row);
+      ringingControls[field] = input;
+      ringingControls[`${field}Row`] = row;
+    }
+    ringingControls.save = document.createElement("button");
+    ringingControls.save.type = "button";
+    ringingControls.save.textContent = translate("Save ringing timeout");
+    routingPanel.appendChild(ringingControls.save);
+    settingsPanel.appendChild(routingPanel);
+    card.appendChild(settingsPanel);
+
+    const stats = document.createElement("div");
+    stats.className = "stats";
+    card.appendChild(stats);
+
+    const err = document.createElement("div");
+    err.className = "error";
+    err.setAttribute("role", "alert");
+    card.appendChild(err);
+
+    const version = document.createElement("div");
+    version.className = "version";
+    version.textContent = "v" + cardVersion;
+    settingsPanel.appendChild(version);
+
+    root.appendChild(card);
+
+    this._els = {
+      card, videoCanvas, nativeCameraHost, videoShade,
+      header, headerName,
+      destRow, destValueWrap, destValue, destSelect, prevBtn, nextBtn, offlinePanel,
+      keypadPanel, keypadInput, keypadKeys, keypadGrid,
+      answerBtn, declineBtn, hangupBtn, hangupState, hangupPeer, hangupStats, hangupDuration, callBtn, placeholderBtn,
+      statusIndicator, statusText, statusReason,
+      audioCallSummary, audioCallDuration, microphoneBtn, microphoneLabel, microphoneIcon,
+      transferLabel: transferBtn.querySelector(".settings-label"),
+      runtimeControls, keypadBtn, keypadLabel, keypadIcon, settingsBtn, settingsPanel, popupSettings, voicemailBtn, voicemailCount, voicemailPanel, parkBtn, transferBtn, transferHangupBtn, parkingNotice, phoneActivity, recordBtn,
+      routingPanel, routingControls, ringingControls, trunkRow, trunkSelect,
+      autoAnswerRow, autoAnswerCheckbox, dndRow, dndCheckbox, ringtoneRow, ringtoneCheckbox, ringtoneSourceRow, ringtoneSource,
+      mailboxRow, mailboxCheckbox,
+      microphoneAntiAliasRow, microphoneAntiAliasCheckbox,
+      videoCameraRow, videoCameraCheckbox,
+      mediaDeviceViews: [idleMediaDevices],
+      accountGroupsPanel, extensionRow, extensionInput, membershipControls, queueStates,
+      conferenceRingRow, conferenceRingCheckbox,
+      stats, err,
+    };
+
+    this._attachEventHandlers();
+    this._observeLayout();
+  }
+
+export function buildUnconfiguredCardSkeleton(cardVersion) {
+    const translate = (value) => this._t ? this._t(value) : value;
+    const root = this.shadowRoot;
+    root.replaceChildren();
+
+    const style = document.createElement("style");
+    style.textContent = `
+      :host { display: block; height: 100%; min-height: 0; }
+      .card {
+        box-sizing: border-box;
+        height: 100%;
+        min-height: 0;
+        overflow: auto;
+        padding: 16px;
+      }
+      .header { font-size: 1.2em; font-weight: 500; margin-bottom: 16px; color: var(--primary-text-color); text-align: center; }
+      .header[hidden] { display: none; }
+      .unconfigured { text-align: center; color: var(--secondary-text-color); padding: 20px; font-style: italic; }
+    `;
+    root.appendChild(style);
+
+    const card = document.createElement("ha-card");
+    card.className = "card";
+    installWheelScrollHandoff(card);
+
+    const header = document.createElement("div");
+    header.className = "header";
+    const headerName = document.createTextNode("");
+    header.appendChild(headerName);
+    card.appendChild(header);
+
+    const unconfigured = document.createElement("div");
+    unconfigured.className = "unconfigured";
+    unconfigured.textContent = translate("Please configure the card to select an VoIP device.");
+    card.appendChild(unconfigured);
+
+    root.appendChild(card);
+
+    this._els = { header, headerName };
+    this._observeLayout();
+  }

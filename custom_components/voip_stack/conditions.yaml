@@ -1,0 +1,94 @@
+# From https://github.com/n-IA-hane/esphome-intercom
+# If my work has helped you, please consider a donation.
+# Your support helps me maintain this project and build new ones.
+# https://github.com/sponsors/n-IA-hane
+
+is_call_state:
+  fields:
+    state:
+      required: true
+      selector:
+        select:
+          options:
+          - calling
+          - ringing
+          - remote_ringing
+          - in_call
+          - idle
+is_call_origin:
+  fields:
+    ingress:
+      required: true
+      selector:
+        select:
+          options:
+          - extension
+          - trunk
+          translation_key: call_ingress
+is_phone_available:
+  fields:
+    phone:
+      required: true
+      selector:
+        device:
+          filter:
+          - integration: voip_stack
+            model: SIP account
+is_dtmf_result:
+  fields:
+    status:
+      required: true
+      default: received
+      selector:
+        select:
+          options:
+          - received
+          - timeout
+          - completed
+          translation_key: dtmf_result
+    digits:
+      selector:
+        text: {}
+is_phone_state:
+  fields:
+    phone:
+      required: true
+      selector:
+        device:
+          filter:
+          - integration: voip_stack
+            model: SIP account
+    state:
+      required: true
+      selector:
+        select:
+          options:
+          - idle
+          - unavailable
+          - calling
+          - ringing
+          - in_call
+          - held
+          translation_key: phone_state
+has_ringing_call:
+  fields:
+    phone:
+      required: true
+      selector:
+        device:
+          filter:
+          - integration: voip_stack
+            model: SIP account
+has_voicemail:
+  fields:
+    phone:
+      required: true
+      selector:
+        device:
+          filter:
+          - integration: voip_stack
+            model: SIP account
+    unread_only:
+      default: true
+      selector:
+        boolean: {}

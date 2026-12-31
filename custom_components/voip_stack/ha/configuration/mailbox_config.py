@@ -1,0 +1,87 @@
+# From https://github.com/n-IA-hane/esphome-intercom
+# If my work has helped you, please consider a donation.
+# Your support helps me maintain this project and build new ones.
+# https://github.com/sponsors/n-IA-hane
+
+"""Canonical per-phone voicemail settings and their initialization boundary."""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+import math
+from typing import TYPE_CHECKING
+
+from .account_records import phone_subentry_by_endpoint_id
+from .const import CONF_VOICEMAIL_STT_ENTITY_ID, CONF_VOICEMAIL_STT_LANGUAGE
+from .entry import config_entry
+
+if TYPE_CHECKING:
+    from homeassistant.core import HomeAssistant
+
+
+INITIAL_MAILBOX_MAX_SECONDS = 180
+MAILBOX_MAX_SECONDS_LIMITS = (0, 3600)
+
+
+def mailbox_settings(hass: HomeAssistant, endpoint_id: str) -> dict[str, object]:
+    entry = config_entry(hass)
+    if entry is None:
+        return {}
+    record = phone_subentry_by_endpoint_id(entry, endpoint_id)
+    if record is not None:
+        return dict(record.data.get("voicemail", {}))
+    return {}
+
+
+def effective_transcription(
+    hass: HomeAssistant, settings: Mapping[str, object]
+) -> tuple[str, str] | None:
+    """Resolve the whole override or the current default, never mix providers."""
+    if "stt_entity_id" in settings or "stt_language" in settings:
+        entity = settings.get("stt_entity_id")
+        language = settings.get("stt_language")
+    else:
+        entry = config_entry(hass)
+        if entry is None:
+            return None
+        entity = entry.data.get(CONF_VOICEMAIL_STT_ENTITY_ID)
+        language = entry.data.get(CONF_VOICEMAIL_STT_LANGUAGE)
+    if not isinstance(entity, str) or not entity.startswith("stt.") or not entity[4:]:
+        return None
+    if not isinstance(language, str) or not language.strip() or len(language) > 64:
+        return None
+    return entity, language.strip()
+
+
+def validate_mailbox_settings(data) -> dict:
+    """Validate saved mailbox durations without choosing a runtime value."""
+    if not isinstance(data, Mapping):
+        raise ValueError("Invalid mailbox configuration")
+    result = dict(data)
+    if result.get("enabled") or "max_seconds" in result:
+        value = result.get("max_seconds")
+        minimum, maximum = MAILBOX_MAX_SECONDS_LIMITS
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or not minimum <= value <= maximum or not math.isfinite(value)):
+            raise ValueError(f"Mailbox message duration must be between {minimum} and {maximum} seconds")
+    if result.get("audio_format", "wav") not in ("wav", "opus"):
+        raise ValueError("Choose WAV or Opus for new voicemail messages")
+    if "transcription_enabled" in result and not isinstance(result["transcription_enabled"], bool):
+        raise ValueError("Invalid voicemail transcription setting")
+    if result.get("transcription_enabled") and ("stt_entity_id" in result or "stt_language" in result):
+        entity = result.get("stt_entity_id")
+        language = result.get("stt_language")
+        if not isinstance(entity, str) or not entity.startswith("stt.") or not entity[4:]:
+            raise ValueError("Select a speech-to-text entity for voicemail transcription")
+        if not isinstance(language, str) or not language.strip() or len(language) > 64:
+            raise ValueError("Select a language for voicemail transcription")
+    return result
+
+
+def initial_mailbox_settings(data=None) -> dict:
+    """Materialize an absent maximum when creating or migrating a mailbox."""
+    if data is not None and not isinstance(data, Mapping):
+        raise ValueError("Invalid mailbox configuration")
+    result = dict(data or {})
+    result.setdefault("max_seconds", INITIAL_MAILBOX_MAX_SECONDS)
+    return validate_mailbox_settings(result)

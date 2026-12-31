@@ -1,0 +1,3846 @@
+{
+  "repository": "n-IA-hane/esphome-intercom",
+  "tag": "v2026.12.2",
+  "files": [
+    {
+      "path": "custom_components/voip_stack/__init__.py",
+      "sha": "31f1c6c7023af4b4088e182085c28d3da5a29f53",
+      "size": 2489
+    },
+    {
+      "path": "custom_components/voip_stack/apps/__init__.py",
+      "sha": "15d263a0349004c11ba8d7ffeedc96c530407a60",
+      "size": 303
+    },
+    {
+      "path": "custom_components/voip_stack/apps/assist/__init__.py",
+      "sha": "ca882c718062af1fcafa0cabed144a49cadd95e4",
+      "size": 2455
+    },
+    {
+      "path": "custom_components/voip_stack/apps/automation/__init__.py",
+      "sha": "a3cf286f3d18e7c0472ee0745b6c3881a74ff2b1",
+      "size": 10814
+    },
+    {
+      "path": "custom_components/voip_stack/apps/conference/__init__.py",
+      "sha": "23b17f2ff26e176cc35c827354eaa3dcbbc23f38",
+      "size": 4145
+    },
+    {
+      "path": "custom_components/voip_stack/apps/conference/room.py",
+      "sha": "8201ce87112c01ef7875ac67dcba66ef94f599dd",
+      "size": 13937
+    },
+    {
+      "path": "custom_components/voip_stack/apps/paging/__init__.py",
+      "sha": "29de40135bbebd6b46fd47829876f42459fc8cfe",
+      "size": 10567
+    },
+    {
+      "path": "custom_components/voip_stack/apps/parking/__init__.py",
+      "sha": "aa4cea9e0b072592909b2997c11b4956a66cb006",
+      "size": 4480
+    },
+    {
+      "path": "custom_components/voip_stack/apps/queue/__init__.py",
+      "sha": "a85afdceb1259d835d5a3d9d4c7b959df0d6453f",
+      "size": 8426
+    },
+    {
+      "path": "custom_components/voip_stack/apps/queue/agent.py",
+      "sha": "fb39765f1f62f53c7df611855e5d95d4cab1069b",
+      "size": 2435
+    },
+    {
+      "path": "custom_components/voip_stack/apps/queue/coordinator.py",
+      "sha": "3518ddc0c1f639b61449e5a84292ccd89514591e",
+      "size": 34256
+    },
+    {
+      "path": "custom_components/voip_stack/apps/queue/entry.py",
+      "sha": "5aeb4c15dd9fae081f5ef0d309a110bc8edb91df",
+      "size": 1484
+    },
+    {
+      "path": "custom_components/voip_stack/apps/queue/policy.py",
+      "sha": "a53074def79e23375f6449a5e591b766eecaa86b",
+      "size": 5492
+    },
+    {
+      "path": "custom_components/voip_stack/apps/queue/ticket.py",
+      "sha": "ace5185d23ae78e09398b7556988150ff999fbec",
+      "size": 6035
+    },
+    {
+      "path": "custom_components/voip_stack/apps/recording/__init__.py",
+      "sha": "043782a421211ebfff5d35b34e1b38d95492fd83",
+      "size": 3131
+    },
+    {
+      "path": "custom_components/voip_stack/apps/voicemail/__init__.py",
+      "sha": "a9cf0ad0e04df26c8da6e3adc35112e262837666",
+      "size": 6297
+    },
+    {
+      "path": "custom_components/voip_stack/apps/voicemail/menu.py",
+      "sha": "8ee786db1410984bf7acc2e38ac27f632d0c5b6e",
+      "size": 9282
+    },
+    {
+      "path": "custom_components/voip_stack/binary_sensor.py",
+      "sha": "4f8ae9552a562adf45f69ff72c8dd6b116b58758",
+      "size": 5305
+    },
+    {
+      "path": "custom_components/voip_stack/brand/icon.png",
+      "sha": "9b3f0e1ba7465493950d542799d0401d4a68720d",
+      "size": 87257
+    },
+    {
+      "path": "custom_components/voip_stack/brand/icon@2x.png",
+      "sha": "43f11c62eb413c7ccdd0f836dd54513844c72d84",
+      "size": 286767
+    },
+    {
+      "path": "custom_components/voip_stack/button.py",
+      "sha": "25be15f61daa18e742888a5b9fcdf3ed438c9bd0",
+      "size": 1799
+    },
+    {
+      "path": "custom_components/voip_stack/condition.py",
+      "sha": "4424ff463052cd72f18a43c9ca81654947027164",
+      "size": 7551
+    },
+    {
+      "path": "custom_components/voip_stack/conditions.yaml",
+      "sha": "a9c7e44ed491c9299c7cfbc5a9d55284967ad448",
+      "size": 1919
+    },
+    {
+      "path": "custom_components/voip_stack/config_flow.py",
+      "sha": "1bd55af6833b85dc37be27bf898813df37b66f90",
+      "size": 44145
+    },
+    {
+      "path": "custom_components/voip_stack/core/__init__.py",
+      "sha": "326cc2928aac3dfb40d0719be0af4d8e7ae76b12",
+      "size": 286
+    },
+    {
+      "path": "custom_components/voip_stack/core/audio_capabilities.py",
+      "sha": "ede193d1a2b3b27f596bb2bb5b0572faf59e82d4",
+      "size": 11995
+    },
+    {
+      "path": "custom_components/voip_stack/core/audio_codec_context.py",
+      "sha": "df9b5be3283e90f474a4824623d973fecc97b708",
+      "size": 727
+    },
+    {
+      "path": "custom_components/voip_stack/core/audio_format.py",
+      "sha": "f168a5dbbadb11156655c99624787261c3e8b729",
+      "size": 6027
+    },
+    {
+      "path": "custom_components/voip_stack/core/audio_pcm.py",
+      "sha": "bf5008f985643d72f3677576b6c47f7a6321b722",
+      "size": 10715
+    },
+    {
+      "path": "custom_components/voip_stack/core/clock.py",
+      "sha": "f257917d82249e209b8e9fdeae118a1193255f03",
+      "size": 3920
+    },
+    {
+      "path": "custom_components/voip_stack/core/codec_capabilities.py",
+      "sha": "01bb9081427fad9f7def9e65fbe5616babcdec52",
+      "size": 4581
+    },
+    {
+      "path": "custom_components/voip_stack/core/codec_policy.py",
+      "sha": "2a7a3c8f6f83d4b16ea2bae9426d182f3340d1c9",
+      "size": 3789
+    },
+    {
+      "path": "custom_components/voip_stack/core/comfort_noise.py",
+      "sha": "e2788a3a8e0ae3a6534fc490ac78f17fbc642946",
+      "size": 2822
+    },
+    {
+      "path": "custom_components/voip_stack/core/conversation_wave.py",
+      "sha": "3ca2c004ffaa9e6c032d87e2ef21c71ef5c5ef35",
+      "size": 4836
+    },
+    {
+      "path": "custom_components/voip_stack/core/dtmf.py",
+      "sha": "85e5c3bfa5fb5f6000ea6523eb4e69b4099944a4",
+      "size": 12390
+    },
+    {
+      "path": "custom_components/voip_stack/core/g711.py",
+      "sha": "f05f04b5da0c1e20e1e2ec686d2e21695aefebc6",
+      "size": 3908
+    },
+    {
+      "path": "custom_components/voip_stack/core/g722_codec.py",
+      "sha": "ea44b7a4a5936a1229e91fae9578d9a39fba04b8",
+      "size": 4173
+    },
+    {
+      "path": "custom_components/voip_stack/core/g723_codec.py",
+      "sha": "acee038584bc2e73ded35004f9495ba1f2da6afa",
+      "size": 5161
+    },
+    {
+      "path": "custom_components/voip_stack/core/g726_codec.py",
+      "sha": "ca9fc779921a116db9069c1b4bf42ffd48e01dc5",
+      "size": 6574
+    },
+    {
+      "path": "custom_components/voip_stack/core/imageattr.py",
+      "sha": "dd9dcb789d0a2a617d5b777652b23e123145cbe9",
+      "size": 14351
+    },
+    {
+      "path": "custom_components/voip_stack/core/legacy_identifiers.py",
+      "sha": "57abd09c489528950f4ac88fa5f5816882666b4a",
+      "size": 1348
+    },
+    {
+      "path": "custom_components/voip_stack/core/mailbox_media.py",
+      "sha": "9467c235d1f6b0c4290eb82b03ec9b6626392b6f",
+      "size": 6514
+    },
+    {
+      "path": "custom_components/voip_stack/core/mailbox_wave.py",
+      "sha": "0cf1122945536a1c76d14e3b8b14e0d6d2e541f7",
+      "size": 3805
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/__init__.py",
+      "sha": "d90e6024237fb05a1802c76e153ec5a8741b6d54",
+      "size": 301
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/application_source.py",
+      "sha": "6b321756cec7bbb3bdc0f9a5a1450c111425a035",
+      "size": 1673
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/audio_contract.py",
+      "sha": "2e6099152da3d7e0378024633d59ca873fb1eac3",
+      "size": 3544
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/audio_ws.py",
+      "sha": "93f731574f7ae4ffaf24cbb4aad8b01d628cdcfd",
+      "size": 666
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/bridge.py",
+      "sha": "b2ab65f6e25013f97b4ee4c1a6ddbc63cdba7178",
+      "size": 16554
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/bridge_video.py",
+      "sha": "00d11847543ecc90615c03fb4f2663f53a383457",
+      "size": 6050
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/capability.py",
+      "sha": "9feb7749832be0c707f3fc4285b09466b3631aaa",
+      "size": 2576
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/connection.py",
+      "sha": "39b850c63ba3510aa61e9b2c1cd886677d0ab151",
+      "size": 2719
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/leg.py",
+      "sha": "73d2b5415c08a04c02920b24e8fc92b1249b0fda",
+      "size": 36775
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/local_offer.py",
+      "sha": "cefa391d04101fb6e40318225a8848002c0c9941",
+      "size": 4447
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/media_offer_answer.py",
+      "sha": "ff45f3b5a1f03efa761965ff470b06779b1c7900",
+      "size": 3537
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/negotiator.py",
+      "sha": "d9895ab241dba34b4f19d596adaf470e79bf7644",
+      "size": 21894
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/offers.py",
+      "sha": "7c034666044bf8599515676161efec1230637c38",
+      "size": 20901
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/pcm_input.py",
+      "sha": "c02f4487c372e922a4ab33a46e81ba1a69445ed4",
+      "size": 1455
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/pcm_playout.py",
+      "sha": "5e1c15d198610a6323d08bbeee05caa0e1c17370",
+      "size": 4137
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/ports.py",
+      "sha": "07e6c1c682c49eff2f6b016ace4ad6dc16bbb868",
+      "size": 12400
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/rtp_audio_receiver.py",
+      "sha": "b211bdd053b86eb5c0d5efa94d8569222e73f74c",
+      "size": 25234
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/rtp_peer.py",
+      "sha": "30c5dac7918a0e63f66fbb998f41466684f643d3",
+      "size": 7205
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/sockets.py",
+      "sha": "566b224b626aa54c3544d9ec1141decd8b85a061",
+      "size": 1959
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/update.py",
+      "sha": "1ba354e29cdccbfe2e5146cd9135bd6e97c686ea",
+      "size": 2296
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/video_conversion.py",
+      "sha": "0b3e777e443b6144e715f58243bf88e5f4b777f2",
+      "size": 2812
+    },
+    {
+      "path": "custom_components/voip_stack/core/media/video_revision.py",
+      "sha": "6316b31ab977c24b442d712cb536a65a330a1159",
+      "size": 2249
+    },
+    {
+      "path": "custom_components/voip_stack/core/media_address.py",
+      "sha": "a54f410f14637b42cb8e972f911739d8f8e42789",
+      "size": 2958
+    },
+    {
+      "path": "custom_components/voip_stack/core/media_archive.py",
+      "sha": "fee7e51418790f9872460b08690f6e4db733a50a",
+      "size": 51454
+    },
+    {
+      "path": "custom_components/voip_stack/core/media_stun.py",
+      "sha": "65e0bada675ec01a3dcee832ed0e55e548175b27",
+      "size": 9062
+    },
+    {
+      "path": "custom_components/voip_stack/core/mp3_encoder.py",
+      "sha": "11563fafb8382b8ad9df74e27e59c344b5c14e54",
+      "size": 1958
+    },
+    {
+      "path": "custom_components/voip_stack/core/opus_codec.py",
+      "sha": "f9987c210bcbf39818df777df5c0144c0c59a785",
+      "size": 6048
+    },
+    {
+      "path": "custom_components/voip_stack/core/packet_time.py",
+      "sha": "84d5355e9484055fb91e5099d061371b83631c80",
+      "size": 6629
+    },
+    {
+      "path": "custom_components/voip_stack/core/rtp.py",
+      "sha": "9a03009c132424e9199eb703737375e5e953ac26",
+      "size": 16657
+    },
+    {
+      "path": "custom_components/voip_stack/core/rtp_capabilities.py",
+      "sha": "82cff0346cb421e28f314690a385359cca0080e8",
+      "size": 4396
+    },
+    {
+      "path": "custom_components/voip_stack/core/rtp_codecs.py",
+      "sha": "895af3c35a6fab6f2e8e5ba8a3fe26219e3a5888",
+      "size": 8298
+    },
+    {
+      "path": "custom_components/voip_stack/core/rtp_payload.py",
+      "sha": "e4c113905400574037ff1eb0bcd11644883f41f7",
+      "size": 11802
+    },
+    {
+      "path": "custom_components/voip_stack/core/rtp_payload_map.py",
+      "sha": "3bbcaddaec98721eabf021f620a3a2298f4caf26",
+      "size": 9433
+    },
+    {
+      "path": "custom_components/voip_stack/core/sdp.py",
+      "sha": "33f61b0315d5437419bb401757dff1c1025eeda9",
+      "size": 5041
+    },
+    {
+      "path": "custom_components/voip_stack/core/sdp_audio_facts.py",
+      "sha": "7556357f2f0a3e2f32f8b2e366423b6caac42d7c",
+      "size": 11224
+    },
+    {
+      "path": "custom_components/voip_stack/core/sdp_composer.py",
+      "sha": "6445f1c2f62fc837382532a291c96519bf4cbbf5",
+      "size": 20491
+    },
+    {
+      "path": "custom_components/voip_stack/core/sdp_document.py",
+      "sha": "6886676b5261fafb575af705c2979603f7a7187b",
+      "size": 1769
+    },
+    {
+      "path": "custom_components/voip_stack/core/sdp_parser.py",
+      "sha": "cb25fb0144b7f2c487aa011ef80abf9e8a12ebc1",
+      "size": 30126
+    },
+    {
+      "path": "custom_components/voip_stack/core/sdp_types.py",
+      "sha": "a9794ae97034140456577158a15c394d3250e011",
+      "size": 9020
+    },
+    {
+      "path": "custom_components/voip_stack/core/sdp_video.py",
+      "sha": "92a19fa96f88d54f2bd0d8e5e5e3aff08f6acd57",
+      "size": 49459
+    },
+    {
+      "path": "custom_components/voip_stack/core/sip.py",
+      "sha": "db68a8de254811a57568935ccaba1c7213fe2ca6",
+      "size": 44498
+    },
+    {
+      "path": "custom_components/voip_stack/core/sip_auth.py",
+      "sha": "115666b7f3a9b6b1be9abe92324da61f12c08afa",
+      "size": 9277
+    },
+    {
+      "path": "custom_components/voip_stack/core/sip_contacts.py",
+      "sha": "d4027b59721076fa82d9919929fa0882eaa51f14",
+      "size": 17305
+    },
+    {
+      "path": "custom_components/voip_stack/core/sip_dialog.py",
+      "sha": "59a384c4e0c5c9b968365cb1e7629224a768908b",
+      "size": 9672
+    },
+    {
+      "path": "custom_components/voip_stack/core/sip_gruu.py",
+      "sha": "5dd3fbddb61337c9b81cdf2d971c0f6d64ce7c37",
+      "size": 2362
+    },
+    {
+      "path": "custom_components/voip_stack/core/sip_invite_size.py",
+      "sha": "15d40e91dede4c1116b345078c50767f00cdbd6f",
+      "size": 15437
+    },
+    {
+      "path": "custom_components/voip_stack/core/sip_reliable.py",
+      "sha": "a8e9a7d4eef8b869a73c8fb148bead999712c22c",
+      "size": 2121
+    },
+    {
+      "path": "custom_components/voip_stack/core/sip_resolution.py",
+      "sha": "8e2ca1c233ad7d9554b35a342431adbb935f02e6",
+      "size": 10613
+    },
+    {
+      "path": "custom_components/voip_stack/core/sip_stun.py",
+      "sha": "c0c267361ad235494aa9875fe4e1373af7644677",
+      "size": 3888
+    },
+    {
+      "path": "custom_components/voip_stack/core/sip_transaction.py",
+      "sha": "1929d93bef3336ebbc77e118e62cd5f4eb112a7f",
+      "size": 18943
+    },
+    {
+      "path": "custom_components/voip_stack/core/sip_transfer.py",
+      "sha": "1d0040db6eebb70e61fb1ea0facab03c49a51a7d",
+      "size": 20741
+    },
+    {
+      "path": "custom_components/voip_stack/core/sip_transport.py",
+      "sha": "7dc3cd65beff0894548196e87c6bf2815c49ae87",
+      "size": 6523
+    },
+    {
+      "path": "custom_components/voip_stack/core/task_cleanup.py",
+      "sha": "c462fdd4843f795be0f38d2cc6cdb8c6344b3dae",
+      "size": 3138
+    },
+    {
+      "path": "custom_components/voip_stack/core/task_runtime.py",
+      "sha": "dbee1d36b4e7ee8b741efb876d99466515a46676",
+      "size": 1663
+    },
+    {
+      "path": "custom_components/voip_stack/core/trace.py",
+      "sha": "85ddb7db1d7756c480e10adfa4b8835666067074",
+      "size": 4012
+    },
+    {
+      "path": "custom_components/voip_stack/core/transactions.py",
+      "sha": "07335862e03f34150df6dc6272101bea7d53d8e1",
+      "size": 7143
+    },
+    {
+      "path": "custom_components/voip_stack/core/utilities/__init__.py",
+      "sha": "ff2923e788889f205436780be1284182e9e752ac",
+      "size": 245
+    },
+    {
+      "path": "custom_components/voip_stack/core/utilities/debug_capture.py",
+      "sha": "cf3a01ae6c227dac55fbe50ccb5ecc17d3e80d82",
+      "size": 6380
+    },
+    {
+      "path": "custom_components/voip_stack/core/utilities/ldap_codec.py",
+      "sha": "c63b8d26ff854070e23eb5beed6d19858b78a1d0",
+      "size": 15334
+    },
+    {
+      "path": "custom_components/voip_stack/core/utilities/ldap_dn.py",
+      "sha": "764fe1d47db7ac42ce1fa88586ab8eee33fcb747",
+      "size": 1660
+    },
+    {
+      "path": "custom_components/voip_stack/core/utilities/media_reservation.py",
+      "sha": "dc9bb793310be4d8495101678e6ec0e81ba21c25",
+      "size": 2861
+    },
+    {
+      "path": "custom_components/voip_stack/core/utilities/profile_path.py",
+      "sha": "eb08b02c4b2d609dd8cd238ab203b5daa36f68ad",
+      "size": 638
+    },
+    {
+      "path": "custom_components/voip_stack/core/utilities/queue_utils.py",
+      "sha": "5706eb9721662482bdceffe0ebd9c459f42334df",
+      "size": 1410
+    },
+    {
+      "path": "custom_components/voip_stack/core/video_rtcp.py",
+      "sha": "8347d29df243840a4dbeddac9aac3a04d1580995",
+      "size": 8050
+    },
+    {
+      "path": "custom_components/voip_stack/core/video_rtp.py",
+      "sha": "91af03e7b69263ee1975d7f9513e185522c35139",
+      "size": 47627
+    },
+    {
+      "path": "custom_components/voip_stack/core/worker_tasks.py",
+      "sha": "76bbd496b5ff286e61b88c2f8dce2b1f5a359c8d",
+      "size": 1691
+    },
+    {
+      "path": "custom_components/voip_stack/diagnostics.py",
+      "sha": "b5cdd4f046c2cee835399a44ab4c7cbef984d7f5",
+      "size": 10313
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/__init__.py",
+      "sha": "9124f27bce2b05391687b9283f74e77891ee9234",
+      "size": 249
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/contacts/__init__.py",
+      "sha": "c26748ff0047174f2b134c866d598413a8c2889b",
+      "size": 256
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/contacts/carddav.py",
+      "sha": "15f33e2ebd2cd4a31e3f04afe436b43dcd8444f9",
+      "size": 24198
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/__init__.py",
+      "sha": "306fbd84fbf61d7228cb93a87cce16f08a74a250",
+      "size": 253
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/admission.py",
+      "sha": "7de567a4fe5c7fbfb629d4c120edd0de3b5faa40",
+      "size": 5453
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/application_source.py",
+      "sha": "150f2a75573d0447892fb2d5b3cb985c81ed4539",
+      "size": 3202
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/audio_acquisition.py",
+      "sha": "e6a7f619976c402b09d57019604ee6736c0bb911",
+      "size": 5476
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/audio_contract.py",
+      "sha": "fc3153c96757aa43587db8ce77d0b1fa2de74785",
+      "size": 5224
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/audio_media_leg.py",
+      "sha": "e087fdb91d90bd4b8b7c79c4b9b7baba11853e6a",
+      "size": 55360
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/audio_rtcp.py",
+      "sha": "4091a57f10d16d6c2c8967c44d8c1e3fdc6e0950",
+      "size": 21233
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/bridge_contract.py",
+      "sha": "4a200d79d1abc04e2e457b597b9c8ff89d016c63",
+      "size": 25180
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/bridge_media_updates.py",
+      "sha": "f2b706edbe804d0c573c117e758b0216dfd03066",
+      "size": 11376
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/bridge_signaling.py",
+      "sha": "95cd27a7fda073460f3f198359e0e4dd0fe97196",
+      "size": 14884
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/bridge_video_binding.py",
+      "sha": "448c6bc39bf97344b6ff36a82c10524b29de6819",
+      "size": 1904
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/bridge_video_recovery.py",
+      "sha": "8dd9534bb6c924fc06e99fab21de8cc1dbd68942",
+      "size": 4945
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/bridge_video_state.py",
+      "sha": "6bdb6af8d7396ccb61370005efb199629b114bc6",
+      "size": 2783
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/bridge_video_update.py",
+      "sha": "be5cbf1d3774e4d400767f8533719aa6db09c20f",
+      "size": 17728
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/callback_offer.py",
+      "sha": "0a70ba0dcadc823b83326ea64eafdc9620ce89c5",
+      "size": 1466
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/calls.py",
+      "sha": "4b0f8d82d8a295cf2b3a40c83300516561e94bf5",
+      "size": 10019
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/contact_targets.py",
+      "sha": "79a90d66a121c32ecea1def0dd5f9733ce52eb15",
+      "size": 3855
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/delayed_offer.py",
+      "sha": "60fd614e9e70814e6218f2401410aba79b6b225e",
+      "size": 1552
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/dial_participant.py",
+      "sha": "473cd6efc118111b18f1349e9a616fed3c2f4751",
+      "size": 5947
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/dial_result.py",
+      "sha": "64b9266c1c5dd288ce545942d2ee71158100c3d0",
+      "size": 3643
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/dialog_info.py",
+      "sha": "c86f84a8051d6018ff348ffef24874ccb3fbfafc",
+      "size": 4153
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/dialog_observations.py",
+      "sha": "45f83848b7e70b09ed0fb48bd70d963bf1630003",
+      "size": 5855
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/dialog_signaling.py",
+      "sha": "c895ea9e32bbb35baef404e54fe81d06efb9911e",
+      "size": 9867
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/endpoint_admission.py",
+      "sha": "4d44b81da1678582c4e485858cec67dec1cf7e9a",
+      "size": 1597
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/event_methods.py",
+      "sha": "6e94d88de3448536f5cba59c64e1aca650631bcf",
+      "size": 68194
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/event_services.py",
+      "sha": "593752fd4059cb262d9bafbd96f4257281cf1105",
+      "size": 2473
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/hold.py",
+      "sha": "54820ea1f65bb82d044283cc4458068deb7e9103",
+      "size": 10617
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/inbound_answer.py",
+      "sha": "d90c46ba44cade9b977d3667be85659bf9cbc41d",
+      "size": 10924
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/inbound_identity.py",
+      "sha": "5a2232ffeaccfe0cf5fb8a21d019741bde1c935a",
+      "size": 6724
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/leg_ports.py",
+      "sha": "1455bdc32e9ffc83b923fa75fbb9bbf77dbcc6fb",
+      "size": 2664
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/listener_address.py",
+      "sha": "30cb0b7e04917be6491044d6f85082003443bef1",
+      "size": 611
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/media_address.py",
+      "sha": "46a860ad7c34df37918a37168aee8c7c37a7ef92",
+      "size": 3600
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/media_leg_updates.py",
+      "sha": "91c8951a4937b7b7e29e310ff478cc9955410988",
+      "size": 16319
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/media_stream.py",
+      "sha": "b943148003a224e983c06035ef9b63a473ec4539",
+      "size": 9725
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/media_update.py",
+      "sha": "02bd38efa5a7e08a55b33b91656d6e3d233172d2",
+      "size": 3120
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/outbound_attempts.py",
+      "sha": "e8b0af337ac1c3396db846af28a8f3ab4135394b",
+      "size": 8250
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/outbound_dial.py",
+      "sha": "55fdd41e1de82a376a354f9e79516b314c36e0e5",
+      "size": 7881
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/outbound_identity.py",
+      "sha": "1693e83da9f02c38f34fc86bd70d2a5d2bfab580",
+      "size": 3319
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/outcomes.py",
+      "sha": "2d5f4f358ae742d05d8b777488fb2c20a906431b",
+      "size": 12029
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/peer_capabilities.py",
+      "sha": "d044fa5c0c1fed0bbec48af4022548656ac76a2e",
+      "size": 6057
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/presence_document.py",
+      "sha": "40db954428c8dde34649333844fb19a0aced5922",
+      "size": 2930
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/progress.py",
+      "sha": "aec9a3dff592dbd415bb181a48e379fb24589a3d",
+      "size": 9484
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/queue_blf.py",
+      "sha": "72a668e2320a4f2664b57cf2025bdb597e8239e8",
+      "size": 1224
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/redirect.py",
+      "sha": "b587078b347612077a0f6d7e5ac6ddd784ee45ac",
+      "size": 1432
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/reinvite_request.py",
+      "sha": "1a20ddb6a15fee7cb4587c49b1b3b5eb4b6db575",
+      "size": 2314
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/relay_codecs.py",
+      "sha": "69aa137f9f856f019809faa0824a8f39854f355c",
+      "size": 1196
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/replaces.py",
+      "sha": "aa8ab5f86b639c425e0c9e8bd6b0520f91a37c71",
+      "size": 13252
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/retained_offer.py",
+      "sha": "ceb28eefbe595998b445507e1b2269fdc26ba275",
+      "size": 16717
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/retirement.py",
+      "sha": "7d5525206b068fa6f45f0a69bf26518459147e74",
+      "size": 6424
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/session_cleanup.py",
+      "sha": "0eb808fcaabbcbe1ad4e080ccbf8a35d62d46be4",
+      "size": 4285
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_capabilities.py",
+      "sha": "7724e78c365f2afd125ff82d49a667f8e0fbca22",
+      "size": 2932
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_capture.py",
+      "sha": "1949b8a2667c40fc582a5c8470072f38e279877e",
+      "size": 6067
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_client.py",
+      "sha": "68012cb4ccd62ac288f528fc62839ca99b2d2353",
+      "size": 147271
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_client_invite.py",
+      "sha": "9cca51b912a0b41f8765b8d76edac2ba07228411",
+      "size": 56478
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_client_offers.py",
+      "sha": "77d7fa69a1fa9f9fdce14d1376f31a57c38102ff",
+      "size": 41130
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_client_requests.py",
+      "sha": "917f593ec5b01a1e24662d7905e7c5fd515ed406",
+      "size": 18936
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_client_types.py",
+      "sha": "5b28380dfb07a5d18370d5d91bc10b3ea2b6dc3f",
+      "size": 11532
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_endpoint.py",
+      "sha": "8ec46dcfe05e6e4242d8b43491bdf546ac0c0293",
+      "size": 34497
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_feature_sync.py",
+      "sha": "db98486b305d0fc34ba88643a07cf5fd4d13b6c5",
+      "size": 3005
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_ingress.py",
+      "sha": "b8dfc537972cbef3578d44a64d077baf3daff3c8",
+      "size": 9642
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_invite_exchange.py",
+      "sha": "3c4868e03fb8f775b5822d30f1bdcf28bd7dac20",
+      "size": 9632
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_leg_control.py",
+      "sha": "d8dde90d649009f5fc5634df4bd202c7859f06af",
+      "size": 14017
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_listener.py",
+      "sha": "9a22fa3fe3584a2d25fbee663b96219ef5e6b2e3",
+      "size": 72034
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_listener_request.py",
+      "sha": "a7383bbaa17a032c31dd9e1d00f66e4d4b111198",
+      "size": 4667
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_local_media.py",
+      "sha": "f7e73fec51b7681ae3877132e6658b4267bc0cb2",
+      "size": 12601
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_participation_driver.py",
+      "sha": "5cf71a7b55fee3afdca554e7076328c75d1da3fd",
+      "size": 26266
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_port_connection.py",
+      "sha": "332c222e43084ca6b3fe46b399d4f90a927e102c",
+      "size": 7078
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_registrar.py",
+      "sha": "2c9381a74dde05a60f2889e261eceaed79a2eaf2",
+      "size": 61034
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_registration_policy.py",
+      "sha": "9d51ed82c8ba62255d5d176eff35a7c0a35f2249",
+      "size": 3550
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_rtp_bridge.py",
+      "sha": "632d501f9f535257ed842d6d1fb2ace3728d4ba7",
+      "size": 45611
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_runtime.py",
+      "sha": "541acf32851b3e9ff0ec8375aa34f94cd6406d3b",
+      "size": 10092
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_server_dialogs.py",
+      "sha": "70cd5ff4081c309196f533d144fb47d65fc9e4b2",
+      "size": 51230
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_server_invite.py",
+      "sha": "80c5151fc914a5ca198e79e89321784b6ff0e926",
+      "size": 56575
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_server_offers.py",
+      "sha": "0feea79aa7eb3dc00d67818cd528d347a36f5ca3",
+      "size": 29707
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_server_state.py",
+      "sha": "9975fc84b25b826f20fc097121c732c54cf3c9a8",
+      "size": 24072
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_tcp_io.py",
+      "sha": "d9b8f0f0ada68848f8aa0557cb61b9aa50be73cd",
+      "size": 6256
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_tcp_server.py",
+      "sha": "0ffb77034308f73d209140c6fdc2884b5018033f",
+      "size": 20066
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_trunk.py",
+      "sha": "0fb0b7ba61d3ecf021e6e0385cba704a8e0a6b53",
+      "size": 64489
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_udp_io.py",
+      "sha": "5c51e3172ea262428c0744134231ae6e73bca331",
+      "size": 2474
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/sip_video_relay.py",
+      "sha": "3488ab646fbd7de5aab6cbc2aeda9cb6f1c6769c",
+      "size": 82062
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/streams.py",
+      "sha": "041f7b34ec13e874eb214767a5335ef6116b6797",
+      "size": 4820
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/termination.py",
+      "sha": "9bd91ef551624eac1dfc656ea2e366bcc3bdf118",
+      "size": 11375
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/transfer.py",
+      "sha": "e54d83e7f169503b059291f0178403b4c30a0043",
+      "size": 9091
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/trunk_identity.py",
+      "sha": "04fc815725a996864163fd5d9acc6acfe9127d9a",
+      "size": 5675
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/trunk_media.py",
+      "sha": "1405edfc1dd62adf211e29ddace9ac27949b0236",
+      "size": 4520
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/trunk_signaling.py",
+      "sha": "1c45ac1f140c4b68f159cef56d91948cc69974f4",
+      "size": 3318
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/video_generation.py",
+      "sha": "66fac15e0e70d6b1cc838b6a2e8e7967944f7035",
+      "size": 5912
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/video_media_leg.py",
+      "sha": "11744cb8f5129d3889a66d8f5d68e36ce0d77756",
+      "size": 12570
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/sip/video_renegotiation.py",
+      "sha": "55dedbb9f3adb621ca5f2bf6f4351a82c6019727",
+      "size": 3851
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/__init__.py",
+      "sha": "fdad5a09672e35fc0e80ca96c56895c8bb13f210",
+      "size": 281
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/audio_ws_frames.py",
+      "sha": "1b9d780303acfda1fad7a809a3db532bab4009fd",
+      "size": 4399
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/browser_application_source.py",
+      "sha": "b2ece6738f53bd56f41bf2fae5a2cfff4331b2ae",
+      "size": 11676
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/browser_media_descriptor.py",
+      "sha": "eeb66019a49f6e1e366013075c48edb7c3989db0",
+      "size": 6699
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/browser_playback.py",
+      "sha": "5bb19a563dbdbe353de05105f303f47cda835ed5",
+      "size": 2383
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/camera.py",
+      "sha": "3dc36174d23c6021d6c2ccf3aa7a92c27d34955e",
+      "size": 1711
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/dial.py",
+      "sha": "07c962f05856f35f1c97d801f04738630015e01d",
+      "size": 22324
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/document_connections.py",
+      "sha": "0aecd5bdfb87d56044b4cc877853c84fa8820d85",
+      "size": 22724
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/document_processing.py",
+      "sha": "d4cbae57fc6e8f0408bcb12ad1f5c1713023e7cc",
+      "size": 2313
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/document_reparent.py",
+      "sha": "9b3bbf3e2cb806afe9e7723e26742fb9acda2818",
+      "size": 8613
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/document_video.py",
+      "sha": "899a4dab0be961bf131143873409cc7ffefb613e",
+      "size": 10309
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/frame_audio_port.py",
+      "sha": "7af5ee24e856d49e39663e6fdb3d322357369039",
+      "size": 12484
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/frame_ports.py",
+      "sha": "4718eff9d97d095351effb480274890951d7c2e3",
+      "size": 1162
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/frame_sip_video.py",
+      "sha": "178e548293229c692df608751b39a230888ec548",
+      "size": 20785
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/frame_video_port.py",
+      "sha": "c1df447457136f23854fc9edb5955ce3ed0c5536",
+      "size": 14413
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/hold.py",
+      "sha": "62aeaa272c7be05d974297314bca7545733635d4",
+      "size": 4334
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/media_session_updates.py",
+      "sha": "b333b9e59d32253ccc618477b24d756d1fafd466",
+      "size": 5027
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/paging.py",
+      "sha": "1a1a573a210a58181fd616738747572956be6a73",
+      "size": 5088
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/participants.py",
+      "sha": "d556262b3a11b149c40a0172bde50a39bc76703b",
+      "size": 6925
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/pickup.py",
+      "sha": "65124c0e2f949211d05cfb91a81397ee9e6e7967",
+      "size": 10354
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/runtime.py",
+      "sha": "68878d20bd8f1659de4c7c79a0c099238b328db6",
+      "size": 6920
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/services.py",
+      "sha": "81b3cadc06320dce8c6e692187381392406a0aff",
+      "size": 1325
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/video_codec_session.py",
+      "sha": "6b5f2870818be3d94594dd4f285aa5927a8b7a1c",
+      "size": 4085
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/video_jpeg_normalizer.py",
+      "sha": "419d5a6019062471d2bef3d10810a92d3dde5ed2",
+      "size": 2286
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/video_port.py",
+      "sha": "cb4185b56bfad27bbefac2a30f784783c2974802",
+      "size": 2402
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/video_receive.py",
+      "sha": "79463238773762e11a870d53f6e0cc58d1ef3b43",
+      "size": 19678
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/video_receive_generation.py",
+      "sha": "c9b7d369f5fa9299cb97c65f531c57e05ca6a719",
+      "size": 16924
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/video_receive_state.py",
+      "sha": "47f5730fd64f8a1a990bf7d883d08e0a86eeb4c1",
+      "size": 6319
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/video_rtcp_worker.py",
+      "sha": "8199692680a67ad9bed93a299a6df5d9f02116b4",
+      "size": 12389
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/video_rtp_keepalive.py",
+      "sha": "2143d9842ad2cc735dd7cb771da31ed225e0f257",
+      "size": 5676
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/video_transcoder.py",
+      "sha": "16009dc095a44a74e8305df0b24d73de4eca6785",
+      "size": 37525
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/video_ws_frames.py",
+      "sha": "27297223629613c245c3a9f2285b43f5b30ebf4c",
+      "size": 18242
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/video_ws_io.py",
+      "sha": "2b88099cce0813878ec63c94a38c5cf24e35fcfa",
+      "size": 6700
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/web_leg_retirement.py",
+      "sha": "b70139f436f78d612e564c5ef86b9df54ddbb46c",
+      "size": 4738
+    },
+    {
+      "path": "custom_components/voip_stack/drivers/ws/web_participation_driver.py",
+      "sha": "223593c7114d278d5d1a7116a4591015e354d33d",
+      "size": 9546
+    },
+    {
+      "path": "custom_components/voip_stack/event.py",
+      "sha": "7bf90e7fd5c2daeda64eb7acb48a1601c697cd5e",
+      "size": 11446
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/__init__.py",
+      "sha": "620cc0e94c07529c7197601072e2f88394773e7f",
+      "size": 5559
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/ringtone.js",
+      "sha": "670ba3867c1f72049233128865e60fe96806ebdf",
+      "size": 6847
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-phonebook-card.js",
+      "sha": "41bd3c9c37011c2b71caecfead12d5795d9367c6",
+      "size": 10527
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-audio-session.js",
+      "sha": "065f5f37bf38dd7bee0b652f1ae7be02f62238d5",
+      "size": 22813
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-audio-transport-worker.js",
+      "sha": "c0d08792ffd60d97b2cbfc73ac5392b243d975c4",
+      "size": 9849
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-audio-transport.js",
+      "sha": "d2eaeafb1a26f4b1ab8d2fe08f395a481b5e1125",
+      "size": 4720
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-card-editor.js",
+      "sha": "68fde78c92a93778c5f4937f67b97186c7c92553",
+      "size": 10300
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-card-model.js",
+      "sha": "ea3879ca0265b5ce41733ff08f3ab300a4bf4280",
+      "size": 16610
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-card-view.js",
+      "sha": "1ce1f85fc5918a038f26ab8262b3266133d8a058",
+      "size": 68613
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-card.js",
+      "sha": "d3f1b0391118b36bf927851638ff9af67fb6b4b1",
+      "size": 181915
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-contacts.js",
+      "sha": "c80b60d8c936349f6d20dbe57f786f1bb5d31e63",
+      "size": 68546
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-dashboard-card-editor.js",
+      "sha": "5f3997d8775c5fc4ec0eeb4d53169952d0e46f79",
+      "size": 4842
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-dashboard-card.js",
+      "sha": "37361d7c361caa9af6fa7d1bf233777d901bbd0c",
+      "size": 30316
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-dashboard-model.js",
+      "sha": "0dedf3949eaee47f2c6a478db01ba5951a8693c8",
+      "size": 13315
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-dashboard-view.js",
+      "sha": "1ecb69c4f892d821485a072776ffb420584b4ee1",
+      "size": 22218
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-document-contacts.js",
+      "sha": "199d0fbf67787116a9a90755025235cb034adc78",
+      "size": 5713
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-engine.js",
+      "sha": "e1d44f60a52b50366e35b589775d68412f3f6ded",
+      "size": 124644
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-entity-ids.js",
+      "sha": "bf2646ace14c3a306aeef0bb60c6c9f51ae8dd2e",
+      "size": 3950
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-form.js",
+      "sha": "06215ada3e43213c8d53244be34a72b3b4d1569f",
+      "size": 739
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-i18n.js",
+      "sha": "80e2060a1c4d5a9e35b435980c1f7ac5e7905775",
+      "size": 166114
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-legacy-migration.js",
+      "sha": "9098bc121c36d9339383324a0db089b8fc19d8b1",
+      "size": 792
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-media-devices.js",
+      "sha": "3bfec63a54bb57dda6538cf38d38c55ace0e793a",
+      "size": 4764
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-media-model.js",
+      "sha": "2614d0f551a47157d399b4a1d4430110e424c4e2",
+      "size": 4534
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-phone-commands.js",
+      "sha": "645fc8069b29a9b153b3448695aac2639921e094",
+      "size": 26658
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-phone-snapshots.js",
+      "sha": "7d20e7a423e49b1494ef7dbd1683db255f5f384c",
+      "size": 5800
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-playback-processor.js",
+      "sha": "6364a660e7bb5f774e0ab905351c739b13600f09",
+      "size": 16887
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-popup.js",
+      "sha": "824f432a6622fad4334fa5dba4f43f1c5c1a29cb",
+      "size": 30509
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-processor.js",
+      "sha": "5bf1ca08197ebe4c9683ef0b8eb623c3968c0709",
+      "size": 7161
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-provisioning.js",
+      "sha": "5ece83bd839e16fa130a2cd8880f832a4e969ff4",
+      "size": 4153
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-section-strategy.js",
+      "sha": "8b9225a7890f8854ac599bd27ab1f422a5dc3f69",
+      "size": 5283
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-session-model.js",
+      "sha": "ca58132f58cb4563803fc2e21661fdaa732bb4bb",
+      "size": 1633
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-video-codecs.js",
+      "sha": "35312a5b77d9c2760f278e18cc0199fa542ad24a",
+      "size": 2626
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-video-model.js",
+      "sha": "34e46cb104af8428899e7f96d1cbdabdbd5f394d",
+      "size": 9429
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-video-receiver.js",
+      "sha": "657fb5c9213c664de705c081c22a3e35482653f0",
+      "size": 20387
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-video-sender.js",
+      "sha": "3a6f7950a6a07c588df58d9e498bb81c85e1041f",
+      "size": 34309
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-video-worker.js",
+      "sha": "a9a896191c926867dc5606e90532f560f511e7bd",
+      "size": 14434
+    },
+    {
+      "path": "custom_components/voip_stack/frontend/voip-stack-video.js",
+      "sha": "211e05d4731da52cfa4f355a93733e047b5ab4a2",
+      "size": 21102
+    },
+    {
+      "path": "custom_components/voip_stack/ha/__init__.py",
+      "sha": "1a498edc5b35c6f4c0ff933ba6033621cb886991",
+      "size": 315
+    },
+    {
+      "path": "custom_components/voip_stack/ha/assist/__init__.py",
+      "sha": "e700c33024c23efd1ffc1b51b952fee9b4885f02",
+      "size": 242
+    },
+    {
+      "path": "custom_components/voip_stack/ha/assist/assist_application.py",
+      "sha": "e1ad48bb93e48749feef460e6f3f8b90b7b4bd83",
+      "size": 1750
+    },
+    {
+      "path": "custom_components/voip_stack/ha/assist/assist_call_tools.py",
+      "sha": "f6571fab4b540c1052e400e14633cf08ebeefa6d",
+      "size": 6589
+    },
+    {
+      "path": "custom_components/voip_stack/ha/assist/assist_intents.py",
+      "sha": "dbb08030519eb4ecb63eb92d87746f6cb6a6cb8c",
+      "size": 21446
+    },
+    {
+      "path": "custom_components/voip_stack/ha/assist/assist_pipeline.py",
+      "sha": "dcb617d7eb65094560065d8de6ea90eadc59dac4",
+      "size": 12173
+    },
+    {
+      "path": "custom_components/voip_stack/ha/automation/__init__.py",
+      "sha": "866211a736df3b1295bf1695fea1d5a2555680bf",
+      "size": 246
+    },
+    {
+      "path": "custom_components/voip_stack/ha/automation/automation_call.py",
+      "sha": "816437a588d27fc6ee9a069114c54bd7172a07cb",
+      "size": 12723
+    },
+    {
+      "path": "custom_components/voip_stack/ha/automation/automation_contact_device.py",
+      "sha": "4f881221261dddf34021fe2c0f7986a5c9889baa",
+      "size": 4249
+    },
+    {
+      "path": "custom_components/voip_stack/ha/automation/automation_context.py",
+      "sha": "b575247f428acfb65a917739733996036294197d",
+      "size": 11819
+    },
+    {
+      "path": "custom_components/voip_stack/ha/automation/automation_originate.py",
+      "sha": "7dc4f8afc875aba6ea862d7f1a4bbb025ebbc791",
+      "size": 563
+    },
+    {
+      "path": "custom_components/voip_stack/ha/automation/automation_routing.py",
+      "sha": "f9d1e00b051b4328c96464e4160738a724919a13",
+      "size": 11059
+    },
+    {
+      "path": "custom_components/voip_stack/ha/automation/automation_services.py",
+      "sha": "b20f5ae968e475f7d99d6448915f01bd994e40d2",
+      "size": 1442
+    },
+    {
+      "path": "custom_components/voip_stack/ha/automation/call_deadlines.py",
+      "sha": "024596229291b1e18024318ac340cec36c98a1c2",
+      "size": 4848
+    },
+    {
+      "path": "custom_components/voip_stack/ha/automation/dtmf_action.py",
+      "sha": "0b7a3f34a373f52d03897460ed2ca40551e4dbb0",
+      "size": 6082
+    },
+    {
+      "path": "custom_components/voip_stack/ha/automation/inbound.py",
+      "sha": "4c45e62ecde7c0e6f731f41c5e576e726b647393",
+      "size": 2567
+    },
+    {
+      "path": "custom_components/voip_stack/ha/automation/phone_policy_runtime.py",
+      "sha": "f9d91ae7d7df862bfdeddd74f2d1712b8d594e41",
+      "size": 12658
+    },
+    {
+      "path": "custom_components/voip_stack/ha/automation/route_decisions.py",
+      "sha": "69ebeb44b326a55d5dbf987c18fa1a72c90087ab",
+      "size": 18869
+    },
+    {
+      "path": "custom_components/voip_stack/ha/automation/routing_automation.py",
+      "sha": "a9ea4275df1890db7a330d8340af62fa6bc66b60",
+      "size": 6629
+    },
+    {
+      "path": "custom_components/voip_stack/ha/companion/__init__.py",
+      "sha": "cf29702177fedb7218fad3530b2356431a790e3b",
+      "size": 6679
+    },
+    {
+      "path": "custom_components/voip_stack/ha/companion/calls.py",
+      "sha": "dce828afc9d47f83de5dd87684820ba08d216467",
+      "size": 6522
+    },
+    {
+      "path": "custom_components/voip_stack/ha/companion/lab.py",
+      "sha": "7650d513af1cab74a0bd49cda0079086683720f5",
+      "size": 2993
+    },
+    {
+      "path": "custom_components/voip_stack/ha/companion/mobile.py",
+      "sha": "62aff71dafafb053405a8a275ce41940d8f93775",
+      "size": 2292
+    },
+    {
+      "path": "custom_components/voip_stack/ha/companion/rtc.py",
+      "sha": "27329bb3dc8d3a431690c080d2c691c59c32783c",
+      "size": 6292
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/__init__.py",
+      "sha": "07762b3d8cfbba871f279eae52169353c4dd1396",
+      "size": 272
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/application_composition.py",
+      "sha": "0ffd208be10bd9060770bb0dc35267e7447dc7ad",
+      "size": 5032
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/application_host.py",
+      "sha": "71b968c89f4f0e02b752e269e95dae4cc00de700",
+      "size": 6800
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/application_route.py",
+      "sha": "967b2defad5c569d6b1fa826c91981c55ef288ef",
+      "size": 2042
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/assist_application.py",
+      "sha": "6036c05c8d9967e7bb21889492440df6922222be",
+      "size": 4126
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/automation_application.py",
+      "sha": "b71a46d8db37b7a70138bf1c73193d6a20b7665d",
+      "size": 10059
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/automation_dial.py",
+      "sha": "76e43334f7abe87039406bed4a157b709f150283",
+      "size": 27046
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/browser_document_runtime.py",
+      "sha": "3aa511a054b72431ca695551b9717079187a617e",
+      "size": 1245
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/call_views.py",
+      "sha": "56ce4f49c17459432e95ab872bf73db78c9a6930",
+      "size": 4369
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/conference.py",
+      "sha": "9892f9c5a3b4fec55a967478a628c20f0d634068",
+      "size": 14620
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/conference_ringing.py",
+      "sha": "51afadbac97886e3b656469b2594e4a389d3985a",
+      "size": 8186
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/config_entry_runtime.py",
+      "sha": "4ed9c44f6499b41876fde668248af783013eac4d",
+      "size": 15160
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/connection_composition.py",
+      "sha": "329204718f3c297b3870eb244971daac80741bd6",
+      "size": 8259
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/contact_commands.py",
+      "sha": "030c8c0c91635a42213bb079fcee0e620e2e3fdc",
+      "size": 4651
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/driver_composition.py",
+      "sha": "e8eaf554ee369e14cc494a2dc92927c146041b0c",
+      "size": 4787
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/endpoint_call_routing.py",
+      "sha": "f16728c494dc0b2d791611a56b0a10816cd865a6",
+      "size": 17194
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/endpoint_lifecycle.py",
+      "sha": "f19ae9ae1f9e054f9cb876942775bb929ad073e2",
+      "size": 2451
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/endpoint_runtime.py",
+      "sha": "52ef2064cb67514d4a9af729ff58c7a88c925630",
+      "size": 11663
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/forward_runtime.py",
+      "sha": "d78555c6db05056f33c02a253316a46aee59fd24",
+      "size": 3268
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/host.py",
+      "sha": "3f61d55bb8b7ce6e231bba06c3d5022a899c3bf4",
+      "size": 2636
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/integration.py",
+      "sha": "d6d600045de5ea8938c1c29cb491a352a87064bf",
+      "size": 27252
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/local_application.py",
+      "sha": "f63feb8657053f909f576f7770319f5e9cca93ff",
+      "size": 4528
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/mailbox.py",
+      "sha": "b6954257686e98407ac1b58f8eadb54ce3bb40cc",
+      "size": 1824
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/media_application.py",
+      "sha": "5358733eea8f67e42dac233da26887d09d58742f",
+      "size": 2677
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/native_services.py",
+      "sha": "e7e6fcf9a6ffa045592b892a8b59fa9ed57e9294",
+      "size": 3907
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/paging.py",
+      "sha": "cf5b1a37957066b251a4fc480d83615d70a11af5",
+      "size": 6884
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/paging_dial.py",
+      "sha": "16d06cc90f2a91f94ef07d36d7a9e14a37acd3dc",
+      "size": 14589
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/paging_runtime.py",
+      "sha": "c8bb3217082f62ac9bd0a3dfd3c2b1989f0e4ced",
+      "size": 12486
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/parking.py",
+      "sha": "13d5fd1c51da7f974a290c6242b2e81112153680",
+      "size": 15881
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/participant_control.py",
+      "sha": "57c64d3e09beb566160ab7edb0fd7895099cdf6c",
+      "size": 6508
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/phone_callback.py",
+      "sha": "09c7a16f891a8c26b2f37c46950817f9780d4abf",
+      "size": 18235
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/phonebook.py",
+      "sha": "0bc76e6d4b42c2a854d0be8aa8849b565fd74aee",
+      "size": 12623
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/physical_phone_runtime.py",
+      "sha": "718d2060e4e595624a030197999b6a4add11a202",
+      "size": 2923
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/pickup.py",
+      "sha": "7a94dffdbc14a1902ea9a5d6f3ed24e4c8aea9d5",
+      "size": 2581
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/queue/__init__.py",
+      "sha": "4145fb2dbfd1b0e789aff0782a81db9c03af882b",
+      "size": 241
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/queue/host.py",
+      "sha": "753d921689936fe4643627af4cb549cfc7711069",
+      "size": 3462
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/queue/queue_agent.py",
+      "sha": "83c1d7eb784d7e02b860572d3fc30cae3df84424",
+      "size": 2134
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/queue/queue_application.py",
+      "sha": "9e355022611ab5c653f9f210f13643751106e435",
+      "size": 13835
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/queue/queue_manager.py",
+      "sha": "e9c203e0cc26bfb93629eb3b0ed40fb4c120c2ed",
+      "size": 14023
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/queue/queue_services.py",
+      "sha": "f6298afeef226631e41defdafde0d07ce8c9f6ac",
+      "size": 7198
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/queue/route.py",
+      "sha": "469990c09480c266bf975ce65bd464f5dc6a1cd6",
+      "size": 2179
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/routing/__init__.py",
+      "sha": "830f0a26bde5fce136875c0f1b3d973fe788c8bd",
+      "size": 243
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/routing/call_forwarder.py",
+      "sha": "c997d94ef7678af6148f56c0f4d2ff460bd888d1",
+      "size": 40969
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/routing/endpoint_dialing.py",
+      "sha": "6cec14479e5578bade032032330478ecd4ecd278",
+      "size": 28709
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/routing/endpoint_routing.py",
+      "sha": "16202806651e4542a3212909d83f65d4d4b4f33f",
+      "size": 6261
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/routing/forward_group.py",
+      "sha": "f7c6162cd7dd619cf35f0dbddc0c6a6afa7222b6",
+      "size": 37299
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/routing/forward_operation.py",
+      "sha": "d5d7e166baf02eb56608fe44758b637d57a9d3fd",
+      "size": 24224
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/routing/group_candidates.py",
+      "sha": "4d61d93a6ff29d19907f3fb7717a5a5ca336828f",
+      "size": 17194
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/routing/live_account.py",
+      "sha": "9cace5f88436bc06f9046d31b28c4cafe4b21e53",
+      "size": 13843
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/routing/live_contacts.py",
+      "sha": "958c991ac155de7e06e4bce36e0d7a1e38468708",
+      "size": 10140
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/routing/local_redirect.py",
+      "sha": "945d7629b75bbf777b5c542fcd92d2b755d1ced2",
+      "size": 20277
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/routing/participant_dial.py",
+      "sha": "7ba5a57d499798b102aecbec3f1cf5a9591e839a",
+      "size": 8861
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/routing/ring_group_fork.py",
+      "sha": "703aee1192a256baf8968957b34a67135ae36106",
+      "size": 12031
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/runtime_composition.py",
+      "sha": "5c7d4872b468fd3790f55dd56284dcfd9dfb745a",
+      "size": 4961
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/sip_capture.py",
+      "sha": "1096eb636a8e028572bda1a0e06e488cd5fe172f",
+      "size": 4141
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/sip_events.py",
+      "sha": "3f5d8e33fc5634e8b3f085338481c9c3cd2c384c",
+      "size": 6838
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/transfer.py",
+      "sha": "bd220183d400ac4e25b46fae7d90c58af6e26249",
+      "size": 1891
+    },
+    {
+      "path": "custom_components/voip_stack/ha/composition/voicemail.py",
+      "sha": "544f3c7a2beff2998f19eb3f9398eefe2c1f9389",
+      "size": 10398
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/__init__.py",
+      "sha": "c64f3c9eaf3a46361f9dcbd47162c2a3d9b860a3",
+      "size": 264
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/account_issues.py",
+      "sha": "53352ece6d8d36b41ab657c290c79651de16b2d7",
+      "size": 6954
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/account_migration_records.py",
+      "sha": "441a564a4d209fed44d8f9b5bb3ddc4a4411dddb",
+      "size": 3550
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/account_migration_settings.py",
+      "sha": "d373ac23c220e926fec2d04bd74e797e0132ef74",
+      "size": 5621
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/account_policy.py",
+      "sha": "da5a67e9904982bab4aa2c61148aa563be575d6b",
+      "size": 2714
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/account_records.py",
+      "sha": "5db8b04dd961d98fb3b21ba26787406834278a3f",
+      "size": 7061
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/account_references.py",
+      "sha": "1ebac077b45e3cc02924bea41584d805730a05a9",
+      "size": 8428
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/account_registry_migration.py",
+      "sha": "6d462a095013b9ba29ea087da3c1cd2c79626f61",
+      "size": 6982
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/change_signature.py",
+      "sha": "3b54c15784e3598760a562342d12d8bcd2688680",
+      "size": 1934
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/codec_settings.py",
+      "sha": "c575223c44e9bfb9520f9d4979bc5be14be1378e",
+      "size": 2950
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/config.py",
+      "sha": "f28f77a09e6e71579873a506c9eccb343beebbbc",
+      "size": 9013
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/config_validation.py",
+      "sha": "a9ab5e28b915b050d118431969a2b52b59a818ca",
+      "size": 13673
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/const.py",
+      "sha": "e6726df77563df9d8be0f5f660ab87be72449e7f",
+      "size": 4105
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/contact_config.py",
+      "sha": "5a11e654751ed9180a9ca283de622b6b25708c4d",
+      "size": 2240
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/contact_destination_import.py",
+      "sha": "a64877d176f22c5d350edc37e449ce76a7cc6013",
+      "size": 6192
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/contact_devices.py",
+      "sha": "f90c65eb6a39665092daccfece1a49af7c0071e4",
+      "size": 6284
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/contact_flow.py",
+      "sha": "d88dbe46a59106cf533cba46a6958712a01a7791",
+      "size": 6970
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/contact_rules.py",
+      "sha": "cda974a1bb18044dbe16745156ef761bfe236b23",
+      "size": 7686
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/contact_writer.py",
+      "sha": "5b517a95fd45e070c89cc05d5c714366bea4756f",
+      "size": 2803
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/device_identifiers.py",
+      "sha": "3f075423c2c48169bed0918cada8d527965dc8fd",
+      "size": 788
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/device_selection.py",
+      "sha": "bf258f6a2343e4dc2b4ebae04b4c9800e0ccf9c8",
+      "size": 3941
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/directory_service.py",
+      "sha": "c803e3bd58daa0fc3b41045c168c0122f18cbcb1",
+      "size": 2125
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/duration_config.py",
+      "sha": "d87e4ab6741424d05598f95418f9e759c82c4ac0",
+      "size": 8895
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/duration_policy.py",
+      "sha": "5d9fce33f50cc1a1b76f0681baab31b2adf8d82d",
+      "size": 1023
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/duration_repair.py",
+      "sha": "8fedba701ece707c4c594b45ff3b3735436a1630",
+      "size": 12426
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/entry.py",
+      "sha": "63273a14f454437e7ca2f3c9993906170d32d647",
+      "size": 733
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/esphome_binding.py",
+      "sha": "19154d747e9d43b85b7a59867e21db5ded601fde",
+      "size": 9243
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/form_fields.py",
+      "sha": "6a1c21912e916e9ff2e9395c48613a16eb97d380",
+      "size": 6139
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/group_config.py",
+      "sha": "6b8b1f45ea1b79965bfd361afd79603b3a10dc03",
+      "size": 21626
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/group_devices.py",
+      "sha": "2784b6b2bb9f1faa46d45130f6345dcc9eb91b42",
+      "size": 1923
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/group_flow.py",
+      "sha": "603efa4c998406c3c3819829e56f6c97d3f051f5",
+      "size": 14007
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/group_memberships.py",
+      "sha": "e34cbb4bf9f0aab11fdbd52152d1d70c098ab233",
+      "size": 7712
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/group_records.py",
+      "sha": "1bf728143558505a1799946193ef02643ec57881",
+      "size": 6346
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/group_updates.py",
+      "sha": "3b7f7f0138ab0141ea381e96c1bf9de1e717b14a",
+      "size": 4511
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/inbound_identity_form.py",
+      "sha": "dbc19861926264a5d851831b6d39c807820b240c",
+      "size": 1729
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/legacy_phone_inputs.py",
+      "sha": "246b6d350f26347b5097234d808e9feaaadff3a9",
+      "size": 10531
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/mailbox_config.py",
+      "sha": "2985600632018086d83a88c5ffe6b0889e707d59",
+      "size": 3780
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/managed_phones.py",
+      "sha": "185f5403aef978ce9ec641bcb1670c00452d215b",
+      "size": 10987
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/migrations.py",
+      "sha": "4d786bd6e1ad4a93cb32a891b66824a323d8d920",
+      "size": 11632
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/paging_config.py",
+      "sha": "89850338d092cbb2c3c72da486c3d9b8e9f8d029",
+      "size": 7400
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/paging_flow.py",
+      "sha": "18a0e4d7d20c5d680ff8601a0f6105df339589ce",
+      "size": 4738
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/parking_config.py",
+      "sha": "6204e2b99208cc488fd09cca31b4a9ebfb2a55fc",
+      "size": 3116
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/phone_config.py",
+      "sha": "fefeba0685cf3b56eb4e1c292be6be2c116227ac",
+      "size": 45834
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/phone_enrollment.py",
+      "sha": "8e7e259479d1410c66d9ca6807b224bd2d38b3a4",
+      "size": 4515
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/phone_flow.py",
+      "sha": "5ce9a43e6b02e794610290634219161f2268d767",
+      "size": 47854
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/physical_phone.py",
+      "sha": "78bd5ad613fff79c258f81028b51f1cc5800c176",
+      "size": 20827
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/physical_phone_flow.py",
+      "sha": "a54f47cbba7e949266bf761a4b5c9deaa9d27c7a",
+      "size": 44868
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/physical_phone_validation.py",
+      "sha": "4612c6affc1a1fd5f921adc026e9a2304c7ef62c",
+      "size": 8949
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/profile_keys.py",
+      "sha": "3f4f91597bf4f191f9a2f6d422107ede26a5b7b2",
+      "size": 7734
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/queue_config.py",
+      "sha": "41064820e2966b7959ef7009879f48ba839aa4f8",
+      "size": 925
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/queue_storage.py",
+      "sha": "6eab81d75a09db88124179c1682fd82811cfbfed",
+      "size": 2794
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/registration_policy.py",
+      "sha": "dce86d2e1a864a111cca3644c4f07438270b46a8",
+      "size": 1320
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/sip_account_identity.py",
+      "sha": "8d5d4306126ff308f1e897bfef3bdf1dd50eecbe",
+      "size": 38318
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/store.py",
+      "sha": "2db31a8a0f1b0793dafa66caa030db4da105ca90",
+      "size": 5574
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/trunk_client.py",
+      "sha": "1ca2f10f1207b5e0e18c946baf4f94696d516f64",
+      "size": 3832
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/trunk_config.py",
+      "sha": "05879fd20de300e3560e3ec9c6968b92275825c6",
+      "size": 19584
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/trunk_destination_selector.py",
+      "sha": "831ef00d1467921a23ca7b253cba50e0374a352e",
+      "size": 4667
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/trunk_flow.py",
+      "sha": "6b6835716e4c7bde336029590c633632728a014d",
+      "size": 10298
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/trunk_form.py",
+      "sha": "5dab9b3c86c1a1c3a3c22f1fd870074f34fe55c7",
+      "size": 22910
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/trunk_identity_form.py",
+      "sha": "db3bbb5edb44d7e0846c7a4fd46985c901ac8d59",
+      "size": 3198
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/trunk_names.py",
+      "sha": "18fc9ef926a090bba475ec37c011ad929a2783d6",
+      "size": 1101
+    },
+    {
+      "path": "custom_components/voip_stack/ha/configuration/voicemail_config.py",
+      "sha": "0f9011fce39a6cd288a7598b13ae2432a3445267",
+      "size": 2245
+    },
+    {
+      "path": "custom_components/voip_stack/ha/contacts/__init__.py",
+      "sha": "b7eefc0ea3b7884cd22e13c5e5d9eac1d76efcf8",
+      "size": 273
+    },
+    {
+      "path": "custom_components/voip_stack/ha/contacts/address_book_flow.py",
+      "sha": "57d0377caf7b8a1cbfda2b84f49af3bcb1ecee1c",
+      "size": 10692
+    },
+    {
+      "path": "custom_components/voip_stack/ha/contacts/panel_directory.py",
+      "sha": "6161a81770dd43ae4ad32591ca4dc59a31225b63",
+      "size": 3919
+    },
+    {
+      "path": "custom_components/voip_stack/ha/contacts/photo_http.py",
+      "sha": "92ea8a50e9e618b076936d0fdf2c9f6c211fab9b",
+      "size": 6556
+    },
+    {
+      "path": "custom_components/voip_stack/ha/contacts/photo_sources.py",
+      "sha": "8cb6263949e452718cc12eeca311ae463fc8a066",
+      "size": 11038
+    },
+    {
+      "path": "custom_components/voip_stack/ha/contacts/photos.py",
+      "sha": "8acf09c40146dd2c52863fd4d7d54c4dddd1790b",
+      "size": 8484
+    },
+    {
+      "path": "custom_components/voip_stack/ha/contacts/projection.py",
+      "sha": "19d2b806c85c9b540bee7bf584d8f5ffe3bfc890",
+      "size": 3618
+    },
+    {
+      "path": "custom_components/voip_stack/ha/contacts/runtime.py",
+      "sha": "44feeebd15235e64808533ebb4c9bef97f858cdb",
+      "size": 6427
+    },
+    {
+      "path": "custom_components/voip_stack/ha/contacts/store.py",
+      "sha": "084873e1a88feeac8af593bb1c9ed244b86c84c7",
+      "size": 19530
+    },
+    {
+      "path": "custom_components/voip_stack/ha/contacts/sync.py",
+      "sha": "b4331647b372a2c7965e5090898f745967f354a0",
+      "size": 16586
+    },
+    {
+      "path": "custom_components/voip_stack/ha/contacts/transfer.py",
+      "sha": "b5cd1250cd24ef85aafe83d656c4cbf8d4aae17e",
+      "size": 9552
+    },
+    {
+      "path": "custom_components/voip_stack/ha/contacts/websocket.py",
+      "sha": "a47ac2e86f80df399b7ffb9a902e98c1c1c646de",
+      "size": 43892
+    },
+    {
+      "path": "custom_components/voip_stack/ha/device/__init__.py",
+      "sha": "a5bea4efb82f650d073dedfbe8e7a2345663d03c",
+      "size": 242
+    },
+    {
+      "path": "custom_components/voip_stack/ha/device/esphome_actions.py",
+      "sha": "9660fb348bbb7f2c94610b2e192b70a47b7f970a",
+      "size": 4383
+    },
+    {
+      "path": "custom_components/voip_stack/ha/device/esphome_lines.py",
+      "sha": "1cdb0a830939df35d0f5e1bdddea8f2bd23f8e35",
+      "size": 12988
+    },
+    {
+      "path": "custom_components/voip_stack/ha/device/esphome_native.py",
+      "sha": "8c388d919ba2891ee4e38f3e8794d68189a4df7d",
+      "size": 4153
+    },
+    {
+      "path": "custom_components/voip_stack/ha/device/esphome_origination.py",
+      "sha": "718d38b7a94cbbf24f6850d5da625a60e7c3bf68",
+      "size": 2071
+    },
+    {
+      "path": "custom_components/voip_stack/ha/device/esphome_provisioning.py",
+      "sha": "41e1cd6c731240eaead498c2941713861be99a29",
+      "size": 52139
+    },
+    {
+      "path": "custom_components/voip_stack/ha/device/ldap_server.py",
+      "sha": "054eec201e62fb3e6a003f33fafe60b3930e2998",
+      "size": 36794
+    },
+    {
+      "path": "custom_components/voip_stack/ha/device/phone_auth.py",
+      "sha": "42213fc58a65f2e3b366bb195fd201e4b01c7ad6",
+      "size": 2913
+    },
+    {
+      "path": "custom_components/voip_stack/ha/device/phone_profile.py",
+      "sha": "b28b0a2dee7189189d4969a7ac7581578a30fbe9",
+      "size": 10341
+    },
+    {
+      "path": "custom_components/voip_stack/ha/device/phone_services.py",
+      "sha": "25aaf842f48132c9b2ea8109d23b924944510f58",
+      "size": 10377
+    },
+    {
+      "path": "custom_components/voip_stack/ha/device/physical_phone_apply.py",
+      "sha": "198baabae72537bb76a038349ba2bcaff8f5cef3",
+      "size": 10106
+    },
+    {
+      "path": "custom_components/voip_stack/ha/device/physical_phone_discovery.py",
+      "sha": "91dc72446336f83b3d3a4aaf0df32c8dee792de8",
+      "size": 18419
+    },
+    {
+      "path": "custom_components/voip_stack/ha/device/physical_phone_enrollment.py",
+      "sha": "1384829a631f08d2169f769db33f039581bdba54",
+      "size": 1731
+    },
+    {
+      "path": "custom_components/voip_stack/ha/device/physical_phone_http.py",
+      "sha": "bb38b01fb0784ff806c4de5f0951cf8b3273e962",
+      "size": 2066
+    },
+    {
+      "path": "custom_components/voip_stack/ha/device/physical_phone_provisioning.py",
+      "sha": "c9eb23355e23009da96319d610069a31f7acbd2d",
+      "size": 49254
+    },
+    {
+      "path": "custom_components/voip_stack/ha/diagnostics/__init__.py",
+      "sha": "a8db52f0eac3cfaa5741543f7c35ed49c9e83997",
+      "size": 247
+    },
+    {
+      "path": "custom_components/voip_stack/ha/diagnostics/configuration_issues.py",
+      "sha": "d80dbaadbcf7e0114eb91f3e72263dde363cdf73",
+      "size": 3349
+    },
+    {
+      "path": "custom_components/voip_stack/ha/diagnostics/keypad.py",
+      "sha": "d68d4365e36a2954a523ec992cd9c944776790d6",
+      "size": 2248
+    },
+    {
+      "path": "custom_components/voip_stack/ha/diagnostics/media_debug.py",
+      "sha": "e47636c9515662af43db233fba8485096b548d69",
+      "size": 1580
+    },
+    {
+      "path": "custom_components/voip_stack/ha/diagnostics/media_route.py",
+      "sha": "ec9ee7a8efbab3281a3886806d81ef604a47bebb",
+      "size": 3617
+    },
+    {
+      "path": "custom_components/voip_stack/ha/diagnostics/pbx_media_diagnostics.py",
+      "sha": "994a5b598add54af7ba14b4b814a166382ba0087",
+      "size": 3909
+    },
+    {
+      "path": "custom_components/voip_stack/ha/diagnostics/pbx_trace.py",
+      "sha": "f02e990f1960ca67f027ff88201eee873e75fca5",
+      "size": 11521
+    },
+    {
+      "path": "custom_components/voip_stack/ha/diagnostics/provisioning_issues.py",
+      "sha": "63a9436556b33febaf2d87258dcd9849c9d16391",
+      "size": 4656
+    },
+    {
+      "path": "custom_components/voip_stack/ha/diagnostics/registry_snapshot.py",
+      "sha": "279d720787c34478dbf2cb5955f5815b55c22613",
+      "size": 2785
+    },
+    {
+      "path": "custom_components/voip_stack/ha/diagnostics/runtime_diagnostics.py",
+      "sha": "8dfe6a7134503d6961ff2c196f3072aa3b741ddd",
+      "size": 5270
+    },
+    {
+      "path": "custom_components/voip_stack/ha/diagnostics/service_activity.py",
+      "sha": "83e8cb5b8bc5cfb598dc396b744c4f2a2dfaa650",
+      "size": 3092
+    },
+    {
+      "path": "custom_components/voip_stack/ha/diagnostics/storage_issues.py",
+      "sha": "939379a1438afd26923f1375c7d93456b7b25944",
+      "size": 1178
+    },
+    {
+      "path": "custom_components/voip_stack/ha/diagnostics/video_receive_diagnostics.py",
+      "sha": "5322fec4116fb1efae490f9da280ad670ab72251",
+      "size": 3708
+    },
+    {
+      "path": "custom_components/voip_stack/ha/directory/__init__.py",
+      "sha": "35e1c3a829e240d54b7df1d4e48aca68c76b0bfe",
+      "size": 245
+    },
+    {
+      "path": "custom_components/voip_stack/ha/directory/account_dialing.py",
+      "sha": "d82718c55b8a7f268781cb0c013ab3ba36387658",
+      "size": 2659
+    },
+    {
+      "path": "custom_components/voip_stack/ha/directory/account_runtime.py",
+      "sha": "4b5b8a2637048489fddacb7c3cd50f5f5b1a28df",
+      "size": 1942
+    },
+    {
+      "path": "custom_components/voip_stack/ha/directory/account_selection.py",
+      "sha": "13c0b159629f1093a31e82fb023f4a7c5d388375",
+      "size": 1331
+    },
+    {
+      "path": "custom_components/voip_stack/ha/directory/application_targets.py",
+      "sha": "296ddd35139f1ec189ef9674a0e926fc7d1f5f0d",
+      "size": 1758
+    },
+    {
+      "path": "custom_components/voip_stack/ha/directory/device_resolver.py",
+      "sha": "0426dc21a598ca733890714ab3c725f7b8101e5b",
+      "size": 5939
+    },
+    {
+      "path": "custom_components/voip_stack/ha/directory/directory_runtime.py",
+      "sha": "2b6db2778b3614afd5a113a1b3ae77972d760573",
+      "size": 14384
+    },
+    {
+      "path": "custom_components/voip_stack/ha/directory/entries.py",
+      "sha": "280f1850c25063d7421b163e04dc6ecaf9518be1",
+      "size": 6897
+    },
+    {
+      "path": "custom_components/voip_stack/ha/directory/esphome_phone_inventory.py",
+      "sha": "aee93f7dc95518c9bcf75f79ea0b516960bd9df1",
+      "size": 3926
+    },
+    {
+      "path": "custom_components/voip_stack/ha/directory/mailbox_snapshot.py",
+      "sha": "79465503199ab1ac0b2c4ed29e53ac1a96428d51",
+      "size": 1084
+    },
+    {
+      "path": "custom_components/voip_stack/ha/directory/peer_snapshot.py",
+      "sha": "47ed4a5325c371e20456b60f6efc9b1784eb5491",
+      "size": 3992
+    },
+    {
+      "path": "custom_components/voip_stack/ha/directory/phone_selectors.py",
+      "sha": "e7d8cfbf23ba05a028e5ef169b78b68529e22f0c",
+      "size": 5066
+    },
+    {
+      "path": "custom_components/voip_stack/ha/directory/pickup_target.py",
+      "sha": "485fa17e0bf0dabfaaadd473a28daa1e000c95ca",
+      "size": 1588
+    },
+    {
+      "path": "custom_components/voip_stack/ha/entities/__init__.py",
+      "sha": "f7d78ac53c546e662e767788b6eb0d15645db715",
+      "size": 244
+    },
+    {
+      "path": "custom_components/voip_stack/ha/entities/endpoint_device.py",
+      "sha": "4a74a70a5f5757f6eddeec1472ba95898bf453ef",
+      "size": 5289
+    },
+    {
+      "path": "custom_components/voip_stack/ha/entities/endpoint_entity_manager.py",
+      "sha": "9125715de622942b1c36ce73e835910774b5c5be",
+      "size": 13005
+    },
+    {
+      "path": "custom_components/voip_stack/ha/entities/esphome_line.py",
+      "sha": "7fa17aaf50fca4ab82963572f254700f935ef29d",
+      "size": 6109
+    },
+    {
+      "path": "custom_components/voip_stack/ha/entities/pbx_device.py",
+      "sha": "ee5e5d8769430bf4f25b906ab9501ceedef41b01",
+      "size": 2896
+    },
+    {
+      "path": "custom_components/voip_stack/ha/entities/phone_entity.py",
+      "sha": "d70802129cf6bdf9e0ac2fc8761bd2c186719554",
+      "size": 4102
+    },
+    {
+      "path": "custom_components/voip_stack/ha/entities/physical_phone_entity.py",
+      "sha": "68d2b84c75c8a044d8938527cbc4a9f66661ec7b",
+      "size": 6793
+    },
+    {
+      "path": "custom_components/voip_stack/ha/entities/service_entity.py",
+      "sha": "093bab4b2f4a42505753160b6278e2f6a8066b88",
+      "size": 3567
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/__init__.py",
+      "sha": "851c7eea5c532a10c9be412ff05848701631b54f",
+      "size": 266
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/announcement_media.py",
+      "sha": "cd0c550b4f202637aad85a55dfa4e6cf4e78a333",
+      "size": 5415
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/application_offer.py",
+      "sha": "d17658d20bf7569bc9ad2cd4831127d6567b2703",
+      "size": 2677
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/bridge_media_updates.py",
+      "sha": "5f5dc25be8a93a7760b28eb2f32e83d944dffc40",
+      "size": 859
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/bridge_offer.py",
+      "sha": "aec4bf8861984dda61550c44ba34b858ae861377",
+      "size": 9766
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/bridge_video_offer.py",
+      "sha": "b1d6176abfed1a5cd30d82078c291d5616c5d683",
+      "size": 5828
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/browser_paging.py",
+      "sha": "437bf30fb1e6de5aca6db1be20e651bbed988863",
+      "size": 8912
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/companion_receiver.py",
+      "sha": "74a748fe09542761f0c5c5f58e6ebd036be7a1c7",
+      "size": 8627
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/connection_negotiation.py",
+      "sha": "b212514637cffae6b012e73667e9e6120788e47a",
+      "size": 13318
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/document.py",
+      "sha": "f459112db09ccc7458c00eae24cfeea1462ffafb",
+      "size": 5344
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/document_offer.py",
+      "sha": "5e5767e7ba0dafc7de680665ff1f09cf61dedcf4",
+      "size": 10835
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/document_sip_video.py",
+      "sha": "dd7cc005a399d1472a73b86d84ea4bea6f913370",
+      "size": 26893
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/library.py",
+      "sha": "9211774484f9e96f5c049007e875176261d87fdd",
+      "size": 2403
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/live_announcement.py",
+      "sha": "56f4b4057cfc70a26c7afce24608b1b67f29cb94",
+      "size": 10101
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/local_application.py",
+      "sha": "04366aed486f60f8b088a4c2ca7f15f9b0c2fc62",
+      "size": 10461
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/local_call_media.py",
+      "sha": "ba21d44e977d549c9f02f3ca3e3aac8777cfcf67",
+      "size": 4429
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/mailbox.py",
+      "sha": "e78f91462d3c549d698bc35b4608fb3abed70e7d",
+      "size": 10376
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/mailbox_actions.py",
+      "sha": "ddfdff5eb27bc0a9b182e8a0a6e56f04c02eeb13",
+      "size": 3467
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/media_camera_authorization.py",
+      "sha": "58d14385f1a8e12dd01d08ffd9c28e4c7e70b841",
+      "size": 5739
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/media_connections.py",
+      "sha": "d3f84f8324d258abd30838199c6591727323477b",
+      "size": 42076
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/media_ports.py",
+      "sha": "5118b984c9851b2aba6d59fe7a2f9ca8d7eceacd",
+      "size": 5537
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/media_renegotiation.py",
+      "sha": "43d4e556dd0ce88444ecd25749c114b1d4ef82a5",
+      "size": 12323
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/media_signaling.py",
+      "sha": "37478714261bdea1a4cec384b0de88a4282ccf9f",
+      "size": 8674
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/messages.py",
+      "sha": "33d52c6242bf2dfb9656d9102a0d78cb438aefa0",
+      "size": 4253
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/paging_delivery.py",
+      "sha": "c5558e6f6e46b4b79d95e2f5463fe62a63ec9148",
+      "size": 18614
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/paging_sip.py",
+      "sha": "391ad40652afcdec07de4944a75408bd61ab6841",
+      "size": 5619
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/participation_video.py",
+      "sha": "365b6e20a5d44672b2e2f9b3c760cb0f253ac6c5",
+      "size": 2277
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/pickup_offers.py",
+      "sha": "c69535c23fa84e6736ae8f850ae75792cac2fbfa",
+      "size": 6755
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/preanswered_offer.py",
+      "sha": "0a503faf934b91033d574787c3ab3504ea6fb7ed",
+      "size": 8225
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/relay_codecs.py",
+      "sha": "7890b27991da58f1378c71542c0bdc804fd3c5a3",
+      "size": 2254
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/sip_bridge.py",
+      "sha": "9294286cd0c2f8b7d7532a0460031cd6087adfc9",
+      "size": 11347
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/sip_offer.py",
+      "sha": "b91822c7c2cd801f414340a7cf01a8085c35f75b",
+      "size": 931
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/source_offer.py",
+      "sha": "4e4de9dfd3ca6da8528c49a884c671fec3cb7440",
+      "size": 7062
+    },
+    {
+      "path": "custom_components/voip_stack/ha/media/voicemail_prompts.py",
+      "sha": "43803d6f95f95c4b3992ec3a00f8a500f24f2d0a",
+      "size": 7084
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/__init__.py",
+      "sha": "eac86a3526fa6179ecd223d2e8eddc0cd252a166",
+      "size": 248
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/account_fields.py",
+      "sha": "7feeaaf7dd4c0e0fa58e7687446946eee52d59cc",
+      "size": 5116
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/action_descriptions.py",
+      "sha": "d6bc3871405af9d72290a0433e52097430d271b5",
+      "size": 5557
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/browser_phone_data.py",
+      "sha": "614dba50abf8a5eaabe09f7b30ffeed1e98ebb0a",
+      "size": 5587
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/browser_phone_projection.py",
+      "sha": "09581cf73231fc7f1f1d5471285b0b730c776843",
+      "size": 33203
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/browser_phone_runtime.py",
+      "sha": "56954fb6ea3a80eb4aaf7e9661ad7c5cf5aa9f75",
+      "size": 18984
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/call_events.py",
+      "sha": "78c8af0496f60d52b18b964a106a8f077a691c1a",
+      "size": 10847
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/call_observation.py",
+      "sha": "d3b86f4ff900d3e30bbaed075bf93dd443721d67",
+      "size": 1404
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/call_occurrence.py",
+      "sha": "dd047e4c57a7d48ce42444d9089c65c2eee33c99",
+      "size": 7166
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/call_presentation.py",
+      "sha": "83485b33ca4fa649e072d1c73492ee289591fa5e",
+      "size": 25737
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/call_projection.py",
+      "sha": "d226aa4a445cbca554810fc8f3cd992645a554e8",
+      "size": 23077
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/call_snapshot.py",
+      "sha": "ce6385b362200ee4d729cb0ed8a127cd95d24468",
+      "size": 4221
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/dialog_info.py",
+      "sha": "07135b9daa38c9ff6474bfe5d8e43378d4fe49a2",
+      "size": 12863
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/dtmf_events.py",
+      "sha": "9280361465fcb1fd1819a3ba580d2e226a81ea76",
+      "size": 2760
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/esphome_state_bridge.py",
+      "sha": "01bb8c9957b5055619dcf36492445c0d4e4a842f",
+      "size": 11944
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/mailbox_state.py",
+      "sha": "15d374a8f306ee68d981e5db7a67f94fbd5e1a76",
+      "size": 922
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/occurrence_events.py",
+      "sha": "10b240aa3b17a9923fc311b9d40548aba9855df0",
+      "size": 6130
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/phone_state.py",
+      "sha": "927fc492c74d2b790766833abd833052c037178d",
+      "size": 18064
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/phonebook_runtime.py",
+      "sha": "61fbb3a22067f986d607bc7e6d30e935efdb761c",
+      "size": 1316
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/queue_activity.py",
+      "sha": "8bcb26e49434d1e0edf89ed3266983457aa3600b",
+      "size": 12701
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/queue_events.py",
+      "sha": "8e8329e0639cc53c470f87de606d486dbd7c1929",
+      "size": 3641
+    },
+    {
+      "path": "custom_components/voip_stack/ha/presentation/trunk_events.py",
+      "sha": "aff573083be1ed79c2aab376388f3d1e8ec726c1",
+      "size": 879
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/__init__.py",
+      "sha": "2e674287f32333230f06ea2854dadcce4bc4f54f",
+      "size": 304
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/account_availability.py",
+      "sha": "5ba4eab29dd18a55d0d7b48cd17610c8b55a6267",
+      "size": 1920
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/archive_quarantine.py",
+      "sha": "12132c74f4596e88fcce0dd8a4fbc7aef6d70966",
+      "size": 3057
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/call_guards.py",
+      "sha": "8cd2ae1a5d46f42783885568c4de4c4a8f8960c4",
+      "size": 2320
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/command_receipts.py",
+      "sha": "ed9702633b29ee0cd0905f78a81306c8a8141816",
+      "size": 4762
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/counterpart_display.py",
+      "sha": "5398dc8ac16ea8304b9f27f83c093029614d7ebd",
+      "size": 2793
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/entity_identity.py",
+      "sha": "3548cbf02fa07d3dbfafcf661df5f3fe11806c9b",
+      "size": 1211
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/entry.py",
+      "sha": "e0a60e4d38fcb3fd5fd9405a974cd143e970d443",
+      "size": 14174
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/errors.py",
+      "sha": "3d20a852de1e46cf258465ac1151e720e305d251",
+      "size": 835
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/esphome_inventory.py",
+      "sha": "917a9544f086478741ebeb3a97375d9e472fabd8",
+      "size": 6132
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/event_types.py",
+      "sha": "8b54785d1a74b22752b9242e273e8af9d38a8fe5",
+      "size": 3592
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/hooks.py",
+      "sha": "568cbf6395e66c2ffd1da2dc4ab15b223c7e337e",
+      "size": 1486
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/local_identity.py",
+      "sha": "aa3299337772dcf12935c165b91143aa88eed58c",
+      "size": 639
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/participants.py",
+      "sha": "fea3d1931608749983d2b016fa8f8ef8ff3d4e29",
+      "size": 3799
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/phone_commands.py",
+      "sha": "db995eb84feb180d3df1cebe24dd5227e00866de",
+      "size": 4925
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/phone_profile_catalog.py",
+      "sha": "6d70838b4877cdd77a783c3cc174f7f7924a6d6c",
+      "size": 10188
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/phonebook.py",
+      "sha": "f1d2eb1c635c36a9f79adeccb208762dfe996452",
+      "size": 743
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/ports.py",
+      "sha": "24099ffe5f0ffa43802eb70e5a9e7b1a97dcc7f5",
+      "size": 1979
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/queues.py",
+      "sha": "e964f34bc9ae1a163c2777e18820a1cb0c9026dd",
+      "size": 2424
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/services.py",
+      "sha": "9c329724e2bae698c624716c757c08e322b0d9bd",
+      "size": 4562
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/storage_paths.py",
+      "sha": "0181ff4dfd18405a1effd62eb1187c22d70ac7f9",
+      "size": 1111
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/tasks.py",
+      "sha": "a8d2d3f9b8d0595573e931d7297b992607873681",
+      "size": 1368
+    },
+    {
+      "path": "custom_components/voip_stack/ha/runtime/version.py",
+      "sha": "a2fd414e41ae8d26ca82bb3ea8f45d176082b80f",
+      "size": 528
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/__init__.py",
+      "sha": "0237d05d3c42d58e9a4d1ecd6fbb2c3f51ac12d8",
+      "size": 269
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/account_policy.py",
+      "sha": "1371d5f3757dff4fac2620e9440049f6dc009c85",
+      "size": 5714
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/account_services.py",
+      "sha": "da6a909fd8ce5d8769640583eda93e182602b418",
+      "size": 7548
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/browser_answer.py",
+      "sha": "f5c257c9b9f7350ba3bb029ad901b126485e81be",
+      "size": 3677
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/browser_commands.py",
+      "sha": "644d6a73060a8f3bd2f4b217428d81b1e209feb6",
+      "size": 10919
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/browser_forward.py",
+      "sha": "de0330b71ccdef2226dbb0d3b367cb0e48f1ede3",
+      "size": 4992
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/browser_originate.py",
+      "sha": "c1795935dcc058cdcae27cfc62601571cdf3c427",
+      "size": 19424
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/browser_termination.py",
+      "sha": "55f0a6b16e3dc3712df1d1efe992740e3f3f43d6",
+      "size": 6354
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/browser_video_intent.py",
+      "sha": "cd5fe38ec605a19108026659da86b8fff75a7545",
+      "size": 24987
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/call_recording.py",
+      "sha": "148721202de2ea9c2613cba91592c0d8488fe563",
+      "size": 7946
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/external_call_access.py",
+      "sha": "32eb150e5be6d9da3b43b6be0b6b92a0dd4b1f62",
+      "size": 1443
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/group_membership_commands.py",
+      "sha": "673b121fb5ff582bc76d950fb6f92fe9110a14ad",
+      "size": 3496
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/mailbox_commands.py",
+      "sha": "e61a465b367c73da41910bac9e32e2c58302a022",
+      "size": 7180
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/mailbox_services.py",
+      "sha": "a6a43b151566b5f1e632fd0b54ca9dae7f578125",
+      "size": 5524
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/messaging.py",
+      "sha": "d11da6d4c4b1eb9186a0d28566037270302ea63d",
+      "size": 4407
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/paging.py",
+      "sha": "2d752041b0a53dd4813fd79ca70d79b2bce4b01d",
+      "size": 3067
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/parking.py",
+      "sha": "5af05d38ec53cedb9eebfc8f99dd4d3fdb180f39",
+      "size": 2880
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/parking_services.py",
+      "sha": "38952ef1b14dc0bf99f8e732f13965619079c3a9",
+      "size": 2594
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/phone_control.py",
+      "sha": "c1812c7a9c1df8811ed9a17e37fce86e95f378ef",
+      "size": 23093
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/phone_settings.py",
+      "sha": "09cd32dd7286c5162b833fcad12af3107c9ff9d1",
+      "size": 5198
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/phone_state.py",
+      "sha": "6ed190cf59b9b58fedc32a6b6ca4cd2cdafc33d9",
+      "size": 695
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/phonebook_services.py",
+      "sha": "b203dd7019988cd80cfcb9fbccc64b746da0bd69",
+      "size": 10713
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/physical_phone_services.py",
+      "sha": "cb2209cc5d714d579814ed2cad5cd3f9dcb2e44e",
+      "size": 4984
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/pickup.py",
+      "sha": "80d48d0ccc6b5d8bdc202dfeeaa95a4a3ee55aa4",
+      "size": 5055
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/pickup_receiver.py",
+      "sha": "255226cd03dc2de2ff0848770b63dc595a8235b8",
+      "size": 3776
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/plan_errors.py",
+      "sha": "82d9dc34d67c309ccf9690d539e72869ad13ecf8",
+      "size": 783
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/queue.py",
+      "sha": "045628b7c70dd4ed0f7fb8ea16bd2792d6cef7a7",
+      "size": 3509
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/service_dispatch.py",
+      "sha": "361dac11631153f5a71b433b3227d80fa592827d",
+      "size": 6448
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/service_endpoints.py",
+      "sha": "21d2a6de8ad7426b0c2baf9662e5531bfaefd796",
+      "size": 4995
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/service_handlers.py",
+      "sha": "932578a135d868210109021fd00870bee8715987",
+      "size": 17406
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/services.py",
+      "sha": "2275056c62dcaf67ab60a3facc6cc284fb4c3ae0",
+      "size": 35095
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/terminal_inputs.py",
+      "sha": "dc13dd2dc202ea4be083044b548a9132fdc1b1b8",
+      "size": 887
+    },
+    {
+      "path": "custom_components/voip_stack/ha/services/transfer.py",
+      "sha": "9db307c426a2cd1bf127e08e31d812b31cd8438b",
+      "size": 1936
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/__init__.py",
+      "sha": "8bdddd7c96ae435ca19cb2f8047ce994ba0da108",
+      "size": 264
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/caller_identity.py",
+      "sha": "f9ab36f94ac97e330de3aec8d1b593c705aa9943",
+      "size": 2503
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/capabilities.py",
+      "sha": "2226547d8ce559754be25195aa133ef75193160d",
+      "size": 3903
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/endpoint_termination.py",
+      "sha": "eac827d36ed85bebe202adc7b6519d1bade5e031",
+      "size": 9365
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/endpoints.py",
+      "sha": "851e77a8ad4ca48e50bb686b0b31740619e48d14",
+      "size": 1299
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/in_dialog.py",
+      "sha": "97489037f21db815928de9376c6e36addd97d556",
+      "size": 9043
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/ingress.py",
+      "sha": "dac3de3cd87700d1402150ec636ccaceb95cfdb5",
+      "size": 6086
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/invite_router.py",
+      "sha": "5c6aaeec6819135bd4f1a29e0061fcb8965c9e3c",
+      "size": 18231
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/outbound_lifecycle.py",
+      "sha": "3a701d4e51a5294b95e28757eebab3fc224aad3d",
+      "size": 2441
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/pickup.py",
+      "sha": "cdca94a8e72ee5241a1dd83d5276904967e79961",
+      "size": 7811
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/plan_execution.py",
+      "sha": "52624cd6b03483f9ddc8b73e69fc2011ba79cead",
+      "size": 10229
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/registrar_storage.py",
+      "sha": "c6b66104ba1adb3590ff10efa4fa320bd07656ef",
+      "size": 4505
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/replaces.py",
+      "sha": "c1496fc13a23321a83eac189eb71aed4e7e39272",
+      "size": 2058
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/signaling.py",
+      "sha": "89888bdf689c106fafa8d1f3c9e105e35f203c8a",
+      "size": 7282
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/source_admission.py",
+      "sha": "6a490b5adcfc82aa783dc484976a634437692835",
+      "size": 1543
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/transfer.py",
+      "sha": "fb607441a6e35e2b085eb8c571a356c305220d38",
+      "size": 1918
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/trunk_access.py",
+      "sha": "6fff63e98729469dfe6fb015e68c0524d78ab684",
+      "size": 2562
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/trunk_runtime.py",
+      "sha": "fb1a8a20b188bc1dec518909ae1936ef125e4665",
+      "size": 8288
+    },
+    {
+      "path": "custom_components/voip_stack/ha/sip/trunk_selection.py",
+      "sha": "bffdb2bdcb6847c3ba4b9116e62ae2a7917c5b68",
+      "size": 5382
+    },
+    {
+      "path": "custom_components/voip_stack/ha/web/__init__.py",
+      "sha": "040fd771f3817bc6247ebf081764dae42036f9dd",
+      "size": 239
+    },
+    {
+      "path": "custom_components/voip_stack/ha/web/audio_ws_view.py",
+      "sha": "7c79cfc4541b60076935976005bddd9e19b2550a",
+      "size": 30886
+    },
+    {
+      "path": "custom_components/voip_stack/ha/web/authorization.py",
+      "sha": "24360e3df8461ef7f98b3c863a34a9e56c78a719",
+      "size": 16824
+    },
+    {
+      "path": "custom_components/voip_stack/ha/web/browser_command_boundary.py",
+      "sha": "4e0750c3d6c152a0ec9eacbe39921b001fd3b454",
+      "size": 2222
+    },
+    {
+      "path": "custom_components/voip_stack/ha/web/companion_provider.py",
+      "sha": "6ad50d9fd838ddb676560132c42f14ab0a3e56df",
+      "size": 8552
+    },
+    {
+      "path": "custom_components/voip_stack/ha/web/ha_bindings.py",
+      "sha": "b9c0aa872c60e1cbed003939965a1a8a5baad56b",
+      "size": 11088
+    },
+    {
+      "path": "custom_components/voip_stack/ha/web/lovelace_adapter.py",
+      "sha": "c6d16a950cc519e98a522eec46370a7b8405b08a",
+      "size": 4834
+    },
+    {
+      "path": "custom_components/voip_stack/ha/web/mailbox_api.py",
+      "sha": "dbc45c6301aee10844b901b3801af78a535ab566",
+      "size": 6542
+    },
+    {
+      "path": "custom_components/voip_stack/ha/web/media_browser.py",
+      "sha": "fcd7f9945341009464e4ef610d0e818cf2fd969a",
+      "size": 6288
+    },
+    {
+      "path": "custom_components/voip_stack/ha/web/media_call_lifetime.py",
+      "sha": "081b72c2f87cd9bbd8abcad275d0eb36cb2c3387",
+      "size": 5314
+    },
+    {
+      "path": "custom_components/voip_stack/ha/web/media_ws_session.py",
+      "sha": "0a3003b562be567d733722340d4dd5f72e081ce7",
+      "size": 14483
+    },
+    {
+      "path": "custom_components/voip_stack/ha/web/phone_monitor.py",
+      "sha": "0935c33c635aa36265dac5cb031734bb2230a09e",
+      "size": 7661
+    },
+    {
+      "path": "custom_components/voip_stack/ha/web/phone_views.py",
+      "sha": "4ac9de39b0bc72bc43c6001aa0b91070bd70b94f",
+      "size": 1648
+    },
+    {
+      "path": "custom_components/voip_stack/ha/web/text_view.py",
+      "sha": "44e6aff233308770b3a852567f65e450bb07fd0e",
+      "size": 4310
+    },
+    {
+      "path": "custom_components/voip_stack/ha/web/video_ws_view.py",
+      "sha": "40d30a6c54267b18c48d3615dfc3393b70c2776d",
+      "size": 44967
+    },
+    {
+      "path": "custom_components/voip_stack/ha/web/websocket_api.py",
+      "sha": "144820bbb4f8c170a5c91cd76b65beb6c567693d",
+      "size": 27350
+    },
+    {
+      "path": "custom_components/voip_stack/ha/web/websocket_owner.py",
+      "sha": "ef45501b239f4141c3e95b8b136b24dd458443bc",
+      "size": 9597
+    },
+    {
+      "path": "custom_components/voip_stack/icons.json",
+      "sha": "c6a6b36cc06f1c1051503e35c13f77cc7d8fe5c7",
+      "size": 4683
+    },
+    {
+      "path": "custom_components/voip_stack/llm.py",
+      "sha": "ff5879e18f2c61d9476aba42da298d44e221572c",
+      "size": 1989
+    },
+    {
+      "path": "custom_components/voip_stack/logbook.py",
+      "sha": "9722aab45ffb8861b47184d78cb93c78e0d6f9d9",
+      "size": 15564
+    },
+    {
+      "path": "custom_components/voip_stack/manifest.json",
+      "sha": "09d303abd88f345369e8651d56fac25fc98dc5ba",
+      "size": 2452
+    },
+    {
+      "path": "custom_components/voip_stack/media_source.py",
+      "sha": "afa29910fd2d287e7680f542aba8f997d5949c6a",
+      "size": 618
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/__init__.py",
+      "sha": "cb549b3e3cc6005d0ed50611ec67d1071f014bbb",
+      "size": 283
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/account/__init__.py",
+      "sha": "9afe196935324c17bdae8d2abec85cd669ee2db1",
+      "size": 260
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/account/browser_documents.py",
+      "sha": "e8f73f63c3c3c1b31e5bfa1baecfc84171ae6812",
+      "size": 10121
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/account/endpoint_registry.py",
+      "sha": "a3bcd87bcc71797184d68afbb05b6234ea398d28",
+      "size": 22748
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/account/identity.py",
+      "sha": "e7c27a34ecb746ddf6442ddc60761f487171d137",
+      "size": 1071
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/account/membership.py",
+      "sha": "3a689ec731c842e67854a590092c5593ba6e944b",
+      "size": 2637
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/account/phone_endpoint.py",
+      "sha": "c4099b50118a57845da2c0bd29b7604380a79837",
+      "size": 9481
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/account/phone_policy.py",
+      "sha": "027b84c0d84c3aaaabbc36d906741872c45cea03",
+      "size": 6528
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/application.py",
+      "sha": "69a67c678489cbcd14e035e7c843e1a20f445e05",
+      "size": 20929
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/bridge/__init__.py",
+      "sha": "2fbbee34b958cc914102609f809fedcd6c089a5e",
+      "size": 273
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/bridge/application_connection.py",
+      "sha": "2630474b5cb986435254b44ddf185c9161018e3c",
+      "size": 4691
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/bridge/application_pcm.py",
+      "sha": "b4a12e6b38357e4c41ca7a9cf850cc70ed845415",
+      "size": 13626
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/bridge/attachment_playback.py",
+      "sha": "ef3e8bcb2c35ad434f0432b5a0ed66696a313448",
+      "size": 6593
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/bridge/connection.py",
+      "sha": "ecc52f6ced0775d9e6ad5a03427dc89534019996",
+      "size": 20396
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/bridge/early_media.py",
+      "sha": "d338ea4255c09033a6c92a41985bb96dd7ec8483",
+      "size": 7249
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/bridge/media_leg.py",
+      "sha": "ff4df32781f484475eb0ced0ed65e6447510e0a6",
+      "size": 9976
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/bridge/membership.py",
+      "sha": "70af7d0c21f7639bdc141032922c629564dd4d1e",
+      "size": 8563
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/bridge/participation.py",
+      "sha": "ed345bcaf48e0369fbdf6f92406e81da508af511",
+      "size": 10015
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/bridge/pcm_connection.py",
+      "sha": "6eccada58ab8cfa41f7a10818f26e9c84ecd2f1b",
+      "size": 19036
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/bridge/pickup_connection.py",
+      "sha": "7278d3a225ac14cbaa999083994932f46c387054",
+      "size": 18137
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/bridge/recording.py",
+      "sha": "4d482eff0f31bdde49adcb4d7a477387cd275dd8",
+      "size": 1318
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/bridge/video.py",
+      "sha": "094dc0159f5426916caa111439d260e4827109b4",
+      "size": 2038
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/__init__.py",
+      "sha": "ca7c49cf20bf82887384905f251e282bc2403787",
+      "size": 250
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/activity.py",
+      "sha": "afab908af316b5022c0c7d9f9ff3ed7b1390f79b",
+      "size": 3216
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/answer.py",
+      "sha": "0dd825291e135e86ced218303d113afd29e00b8a",
+      "size": 1917
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/application.py",
+      "sha": "295b5f483d5d78c4a765e31c6cc2ea821d7ad48e",
+      "size": 7011
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/application_receipt.py",
+      "sha": "60e021e7466a24a93ae1c93753b826f601bb9ede",
+      "size": 5375
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/call_scope.py",
+      "sha": "2faf25c61c8048fa52b2311a9e28e20fcfe5b802",
+      "size": 2502
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/causes.py",
+      "sha": "ee4a9a4d9fb3666ab28d57b45e625037336d090e",
+      "size": 1327
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/claims.py",
+      "sha": "04f03f3b086bc56eefe43e5fcd5a601a78cd13ae",
+      "size": 6101
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/command_occurrence.py",
+      "sha": "f1442b8cea40cfeeb69cac281ee523b14c677561",
+      "size": 2090
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/connection_ports.py",
+      "sha": "2ccb1f95c38b9b662ce7a9cd2b02f58cc73226e3",
+      "size": 2728
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/control.py",
+      "sha": "069875f22755ed6ca3284582d93655477d074e48",
+      "size": 3336
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/dtmf.py",
+      "sha": "85bb8b8063b19a96b218a39ebd4a0be9ad358c4c",
+      "size": 10801
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/facts.py",
+      "sha": "af434566bde8f4245aeacc80e337ac5d6e0be061",
+      "size": 12845
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/journal.py",
+      "sha": "4234a7b292b37573ec527e9913f5a1c5be9fd1cf",
+      "size": 1240
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/leg_driver.py",
+      "sha": "aea0bae0e6fb2c251fcba0147a792c16c207a84a",
+      "size": 5295
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/media.py",
+      "sha": "f5e982dedbd3a43c2f356989883841ffb6a2646b",
+      "size": 6215
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/media_capabilities.py",
+      "sha": "cba06f9a4cfe6bff212d2b3190f452f15dd97f75",
+      "size": 2905
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/media_receipt.py",
+      "sha": "ebfdaaa203ba296e2869e71d38c3f42c5251e7a1",
+      "size": 3284
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/observations.py",
+      "sha": "a93d36e067286190f8c5512f4e037136c963f198",
+      "size": 4742
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/operations.py",
+      "sha": "3121d5d3c6b100fb6423cee237b3b415ccf7530e",
+      "size": 9843
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/origin.py",
+      "sha": "494a12db0dac9f396215764bc8b2f22fa2e9970d",
+      "size": 3989
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/participation.py",
+      "sha": "b6b596e240bd30e488fa68dbe1576ac77f03215e",
+      "size": 4115
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/pending_route.py",
+      "sha": "a4bf237ae327b667a2a87d6b7cff56d48d86d5ea",
+      "size": 3636
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/phases.py",
+      "sha": "e8f05cbdd816e628407518889fdb8bcf168b028a",
+      "size": 1161
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/queries.py",
+      "sha": "3be0ef34df134cbaa703b49f1142fe2da13e9e8c",
+      "size": 775
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/registry.py",
+      "sha": "7643ef5db448e6b6f3be8541be890dc7abd1cf6f",
+      "size": 83119
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/retirement.py",
+      "sha": "139185a4020c5d94ad766363c006d003875392ed",
+      "size": 1940
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/route_receipt.py",
+      "sha": "8e75eba7f0d1d319f49ddaccf4da9f0e4e6c88b8",
+      "size": 2375
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/route_selection.py",
+      "sha": "0aab7a0958b53388ff5285f8a336bd1f449cab2d",
+      "size": 4943
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/session.py",
+      "sha": "aac97685c1bb56dfede0c2dd3c28522a183c5635",
+      "size": 67222
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/snapshots.py",
+      "sha": "85b85a6ee9ef7317d352289b93b83fce28f63e6b",
+      "size": 5212
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/task_results.py",
+      "sha": "973c9a39c9bc8f8b76732dfdaece994173868b6f",
+      "size": 682
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/call/termination.py",
+      "sha": "e5ceacce00db11167b0ebcb754b62eaf05f59f2f",
+      "size": 3297
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/contacts/__init__.py",
+      "sha": "f8a0c2b5f5e52b869bcdba6a5df9f3f88f019a87",
+      "size": 286
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/contacts/book.py",
+      "sha": "8a1047d8d99d551b6dc7d3d7543e04e3a45c198a",
+      "size": 6325
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/contacts/documents.py",
+      "sha": "053464d95f90182b5b11945090efc2e4a198dd09",
+      "size": 1832
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/contacts/import_plan.py",
+      "sha": "660c43af00b2baba32aab8504ce278f7e610c27f",
+      "size": 6655
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/contacts/legacy.py",
+      "sha": "246c08671fc8365fe313a927d3356141b0ef80b8",
+      "size": 5854
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/contacts/model.py",
+      "sha": "c0b8af03c8d3b33192541755c0c7e8ec76e8edc5",
+      "size": 3927
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/contacts/numbers.py",
+      "sha": "b9dfd6909851efc14b2058f3c4ced1bef1ce04e9",
+      "size": 2376
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/contacts/portable.py",
+      "sha": "41e43e7c2fd96f7ad9f0d8b9e9e1bec662ee9a29",
+      "size": 7049
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/contacts/source.py",
+      "sha": "6eb980ba9285c3f3dd3565b91bcec56a704ef6c8",
+      "size": 2244
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/contacts/vcard.py",
+      "sha": "348b09cc8d573d944f5f867932d908e7e85db577",
+      "size": 20454
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/dial/__init__.py",
+      "sha": "e29989ce22615e10521c7e15dc77e4d441a5c898",
+      "size": 279
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/dial/answer_gate.py",
+      "sha": "7bc6bb8608cba8c238a6d583dadab45b2e921236",
+      "size": 3236
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/dial/control.py",
+      "sha": "ee3dd894434d5d392ae8a88c39ade0653fbf45c5",
+      "size": 13065
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/dial/dial_attempt.py",
+      "sha": "06a197eced1020b974da361f870bf68e10d3cee3",
+      "size": 37074
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/dial/dial_fork.py",
+      "sha": "189a2834ee016fd5dc9badb441af785b0b7431de",
+      "size": 15655
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/dial/forward_plan.py",
+      "sha": "b243a8f8f9a323fe668089ca95046addf7f97c4d",
+      "size": 6229
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/dial/live.py",
+      "sha": "bc948d83719b59fbdb985aba2f6e48b46dbc9fbd",
+      "size": 5782
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/dial/offers.py",
+      "sha": "d103a53f256b2b70d6ecb6802b580d8bc3c04c75",
+      "size": 8689
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/dial/participations.py",
+      "sha": "f96a81487a2d37a5a673635b742b237477e1cfd5",
+      "size": 3730
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/dial/pickup_admission.py",
+      "sha": "6b4227ee7788ac3e4b5e766c782c093bba3bfcbb",
+      "size": 10412
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/dial/pickup_fork.py",
+      "sha": "eee2edd16769a4f2e14f59ce2fd3cd2349424986",
+      "size": 4523
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/dial/pickup_offers.py",
+      "sha": "b5db5bd5649aeb7ac4bf111c7f7c302728de8b3d",
+      "size": 5135
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/dial/pickup_recovery.py",
+      "sha": "581baccc4a88d45db3fedcc3f99b33e848424f39",
+      "size": 4246
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/dial/preflight.py",
+      "sha": "5b6a60a1525218cd73961dacfb71d42de6aea62d",
+      "size": 938
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/dial/preliminary_pickup.py",
+      "sha": "c9c20431dd766b3d79a0f153a1ae20a1b90d2670",
+      "size": 4808
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/dial/route_abort.py",
+      "sha": "d20c228c9ef1a6347677e2c9c7f741ea9e35eab8",
+      "size": 8241
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/dial/tier_schedule.py",
+      "sha": "bf0c3eb04bf5f602f1effd43764da3d41588bf72",
+      "size": 14861
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/hold.py",
+      "sha": "78004d82f6c12fdf5008abff50b014e15fed3a37",
+      "size": 9976
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/input/__init__.py",
+      "sha": "525b15e52deaf0ca619c819564922f6acaf51c83",
+      "size": 257
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/input/call_ivr.py",
+      "sha": "4b5857b9f0c0ca9270f360e5740e25ef897764d7",
+      "size": 4427
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/input/output.py",
+      "sha": "ef17d47219ace196eea96829f68808e6659841dd",
+      "size": 1648
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/operations/__init__.py",
+      "sha": "dcf0de9ec656c18e0ca1ab829c4ad4a5c655fcb1",
+      "size": 262
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/operations/deadline.py",
+      "sha": "fd50d511aa7c9627c932118d08f16f0f496064ad",
+      "size": 3572
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/park.py",
+      "sha": "069b4f515620a5cc807c0647a170dbb8b71a2f2e",
+      "size": 26528
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/pickup.py",
+      "sha": "4bbde481b78bb46167071c8043bef59899d0244e",
+      "size": 6160
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/__init__.py",
+      "sha": "3f9dcf5505b8304063a9ac8b9dd7198446b00347",
+      "size": 288
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/command_guards.py",
+      "sha": "b7254afa881cf7b88b2d2449b9593a06a85959a5",
+      "size": 3000
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/dial_plan.py",
+      "sha": "53b583e29dd9a3e0d869bb4bbe9c58607f6f1228",
+      "size": 4384
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/directory.py",
+      "sha": "53679b7f5301536b49ef2a8eb1e5adac3b260089",
+      "size": 8937
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/directory_aliases.py",
+      "sha": "f0943800798988385b64af15f986c47322d888a1",
+      "size": 3107
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/durations.py",
+      "sha": "58e8c98f1decb901e45baae2638b78f8acae3854",
+      "size": 1941
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/errors.py",
+      "sha": "67fc5e986f1c54a0161b0ffeda40cc2b9f5d69b1",
+      "size": 997
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/failure_policy.py",
+      "sha": "c74add25565d423e8d7ed62989f66a0df79039e7",
+      "size": 1375
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/groups.py",
+      "sha": "872dc5e043a9973a6474f7280da1274f69e607b2",
+      "size": 5861
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/mailbox_address.py",
+      "sha": "1d8850cecfc9cb4dbd37a71604aef507e984a851",
+      "size": 875
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/outcomes.py",
+      "sha": "a6c9fc0085b285fc7347b2b0c5401b57fb96cf8f",
+      "size": 2583
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/parking_address.py",
+      "sha": "85fe487d5af39b6c89ee68b2ceb0cdf0373bd27a",
+      "size": 2539
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/pbx_routing.py",
+      "sha": "ebc8d3319cb3c3f713b4d6469701915fbe52e1cd",
+      "size": 2785
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/peer.py",
+      "sha": "75dadd10bacb97b7cf5e26f68d20a0eb06a6d906",
+      "size": 1854
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/peer_media_profile.py",
+      "sha": "7533fdb4bc0c67db279263d964c3644cf2f2b9c5",
+      "size": 2704
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/phone_directory.py",
+      "sha": "1219a13cb16ab1d598562385de67825a38774b41",
+      "size": 10610
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/plan.py",
+      "sha": "faebf2e86360658bbb4023aca4366e37ef2d6529",
+      "size": 16096
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/ring_settings.py",
+      "sha": "e037fcc34933105e897965bf42a3305dc33636ab",
+      "size": 4048
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/ringing_policy.py",
+      "sha": "c5711ba282501e7f0d8b103860b59485f40a56fc",
+      "size": 2432
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/roster.py",
+      "sha": "74a0251b3ab52c84061b857270e737c4c30f2eb9",
+      "size": 18522
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/route_precedence.py",
+      "sha": "0e0fda728472ca6b2baf6d80ad5f9dcce873f0c4",
+      "size": 5240
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/router.py",
+      "sha": "e0a58b8385237672c4bcf33f723640001180902e",
+      "size": 12047
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/routing.py",
+      "sha": "f9291c291b3cd03e26dc8c8674c998d9fcaadc1e",
+      "size": 5376
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/targets.py",
+      "sha": "48566f5510f7bd147b3ae65f257547dc2f912bec",
+      "size": 6777
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/plan/trunk_policy.py",
+      "sha": "c781e40b71cf79c27cdba951257ff712896c6077",
+      "size": 4325
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/runtime/__init__.py",
+      "sha": "46aa100026a7b8c20a67c7371556a06358257f4c",
+      "size": 253
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/runtime/registry.py",
+      "sha": "95a2db75b725770f500db574ffe9ebeabe45a2d4",
+      "size": 34205
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/runtime/state.py",
+      "sha": "3e3bafd20b59a0acbef02d2cb988dac43dee10fc",
+      "size": 490
+    },
+    {
+      "path": "custom_components/voip_stack/pbx/transfer.py",
+      "sha": "c751ec9763135ed803c83c9067f5b77008efd181",
+      "size": 15469
+    },
+    {
+      "path": "custom_components/voip_stack/repairs.py",
+      "sha": "284a906e1bd0a4a049ad9210bd834ab06e59c88b",
+      "size": 49210
+    },
+    {
+      "path": "custom_components/voip_stack/select.py",
+      "sha": "eca1d748ea80369f70f0f3a66253224ca96fa71a",
+      "size": 5427
+    },
+    {
+      "path": "custom_components/voip_stack/sensor.py",
+      "sha": "e09df93f683702153eb72b5b16885611b33524da",
+      "size": 12807
+    },
+    {
+      "path": "custom_components/voip_stack/services.yaml",
+      "sha": "afc2f44f59b0b77e85b3e2bc67aa89d432008fa8",
+      "size": 79686
+    },
+    {
+      "path": "custom_components/voip_stack/strings.json",
+      "sha": "7961ff32e6d672c380f7f1f4b2e8f284e32f52f3",
+      "size": 241227
+    },
+    {
+      "path": "custom_components/voip_stack/switch.py",
+      "sha": "5728ea69dcad5ff243ffd3955a69edc2d8d031d4",
+      "size": 7352
+    },
+    {
+      "path": "custom_components/voip_stack/system_health.py",
+      "sha": "0dd3bf4eff4474a2e52a2c7c8d4c679111016935",
+      "size": 2851
+    },
+    {
+      "path": "custom_components/voip_stack/translations/ar.json",
+      "sha": "b600199cba45ac9bb14df4a5f715d170e92e54c2",
+      "size": 331461
+    },
+    {
+      "path": "custom_components/voip_stack/translations/cs.json",
+      "sha": "cd36e85c8bcd51ebbdc452db9279ce4ca39c4254",
+      "size": 258118
+    },
+    {
+      "path": "custom_components/voip_stack/translations/de.json",
+      "sha": "b4812b907c34c1242a3c5948893725283b700410",
+      "size": 262857
+    },
+    {
+      "path": "custom_components/voip_stack/translations/en.json",
+      "sha": "7961ff32e6d672c380f7f1f4b2e8f284e32f52f3",
+      "size": 241227
+    },
+    {
+      "path": "custom_components/voip_stack/translations/fr.json",
+      "sha": "4fe7fb357ebae80a69d4c8e2a89876777c448138",
+      "size": 249537
+    },
+    {
+      "path": "custom_components/voip_stack/translations/it.json",
+      "sha": "9bbaf29bda1759f382f42788464beabcc01a966f",
+      "size": 260287
+    },
+    {
+      "path": "custom_components/voip_stack/translations/pt-BR.json",
+      "sha": "e07a64ab12e050879f30dbcea903c8edabfd56e0",
+      "size": 256780
+    },
+    {
+      "path": "custom_components/voip_stack/trigger.py",
+      "sha": "613299bab1cd99b0ec3ab9bff56961c8e7ac88f7",
+      "size": 20662
+    },
+    {
+      "path": "custom_components/voip_stack/triggers.yaml",
+      "sha": "4f75aa09412560a5e98176d92a0b63e3629561df",
+      "size": 6989
+    }
+  ]
+}
